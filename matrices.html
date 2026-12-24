@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Matrix Lab | MathX</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="calculus.html">Calculus</a>
+        <a href="matrices.html" class="active">Matrices</a>
+        <a href="vectors.html">Vectors</a>
+        <a href="integral-de.html">Integral &amp; DE</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle"
+            aria-label="Toggle theme">☀</button>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">MATHX INTERACTIVE LAB / 02</span>
+
+        <h1>Master the world of <span>Matrices.</span></h1>
+
+        <p>
+            Understand matrix concepts, explore linear algebra,
+            solve systems of equations and discover eigenvalues
+            through interactive mathematical experiments.
+        </p>
+
+        <a href="#matrixTheory" class="btn btn-primary">
+            Explore Matrix Concepts ↗
+        </a>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+        <div class="math-orb">
+            <span>Σ</span>
+            <span>A⁻¹</span>
+            <span>λ</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= THEORY SECTION ================= -->
+
+<section class="section" id="matrixTheory">
+
+    <div class="section-heading">
+        <span class="eyebrow">ENGINEERING MATHEMATICS</span>
+        <h2>Understand before you <span>calculate.</span></h2>
+        <p>
+            Explore the definitions, mathematical formulas
+            and conditions of important matrix operations.
+        </p>
+    </div>
+
+    <div class="matrix-theory">
+
+        <article class="theory-card">
+            <span class="theory-heading">01 / ADDITION</span>
+            <h3>Matrix Addition</h3>
+            <p>
+                Matrix addition is performed by adding the
+                corresponding elements of two matrices.
+            </p>
+            <div class="formula">A + B = [aᵢⱼ + bᵢⱼ]</div>
+            <p class="condition">
+                Condition: Both matrices must have equal dimensions.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">02 / SUBTRACTION</span>
+            <h3>Matrix Subtraction</h3>
+            <p>
+                Matrix subtraction is performed by subtracting
+                corresponding elements of one matrix from another.
+            </p>
+            <div class="formula">A − B = [aᵢⱼ − bᵢⱼ]</div>
+            <p class="condition">
+                Condition: Both matrices must have equal dimensions.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">03 / SCALAR</span>
+            <h3>Scalar Multiplication</h3>
+            <p>
+                Every element of a matrix is multiplied
+                by a constant scalar value.
+            </p>
+            <div class="formula">kA = [kaᵢⱼ]</div>
+            <p class="condition">
+                Condition: Any matrix can be multiplied by a scalar.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">04 / MULTIPLICATION</span>
+            <h3>Matrix Multiplication</h3>
+            <p>
+                Each element of the product is obtained by
+                multiplying a row of A with a column of B
+                and adding their products.
+            </p>
+            <div class="formula">(AB)ᵢⱼ = Σ aᵢₖbₖⱼ</div>
+            <p class="condition">
+                Condition: Columns of A = Rows of B.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">05 / TRANSPOSE</span>
+            <h3>Transpose of a Matrix</h3>
+            <p>
+                The transpose is obtained by interchanging
+                the rows and columns of a matrix.
+            </p>
+            <div class="formula">(Aᵀ)ᵢⱼ = Aⱼᵢ</div>
+            <p class="condition">
+                Condition: Defined for square and rectangular matrices.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">06 / DETERMINANT</span>
+            <h3>Determinant</h3>
+            <p>
+                The determinant is a scalar value associated
+                with a square matrix. It helps determine
+                whether the matrix is invertible.
+            </p>
+            <div class="formula">|A| = ad − bc</div>
+            <p class="condition">
+                Condition: Only square matrices have determinants.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">07 / ADJOINT</span>
+            <h3>Adjoint of a Matrix</h3>
+            <p>
+                The adjoint is the transpose of the cofactor
+                matrix of a square matrix.
+            </p>
+            <div class="formula">adj(A) = [Cof(A)]ᵀ</div>
+            <p class="condition">
+                Condition: Defined for square matrices.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">08 / INVERSE</span>
+            <h3>Inverse of a Matrix</h3>
+            <p>
+                The inverse is a matrix which, when multiplied
+                by the original matrix, produces the identity matrix.
+            </p>
+            <div class="formula">A⁻¹ = adj(A) / |A|</div>
+            <p class="condition">
+                Condition: |A| ≠ 0.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">09 / RECTANGULAR</span>
+            <h3>Rectangular Matrices</h3>
+            <p>
+                A matrix having different numbers of rows
+                and columns is called a rectangular matrix.
+            </p>
+            <div class="formula">A = [aᵢⱼ]ₘₓₙ</div>
+            <p class="condition">
+                Examples: 2×3, 3×4, 4×2 and 4×3.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">10 / LINEAR EQUATIONS</span>
+            <h3>System of Linear Equations</h3>
+            <p>
+                A collection of linear equations can be
+                represented and solved using matrix notation.
+            </p>
+            <div class="formula">AX = B</div>
+            <p class="condition">
+                Method: Augmented matrix and Gaussian elimination.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">11 / EIGENVALUES</span>
+            <h3>Eigenvalues</h3>
+            <p>
+                Eigenvalues are scalar values for which
+                a non-zero vector satisfies the eigenvalue equation.
+            </p>
+            <div class="formula">|A − λI| = 0</div>
+            <p class="condition">
+                Method: Characteristic equation.
+            </p>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-heading">12 / EIGENVECTORS</span>
+            <h3>Eigenvectors</h3>
+            <p>
+                An eigenvector is a non-zero vector whose
+                direction remains unchanged under the
+                transformation represented by A.
+            </p>
+            <div class="formula">AX = λX</div>
+            <p class="condition">
+                Method: Solve (A − λI)X = 0.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTERACTIVE LAB ================= -->
+
+<section class="section" id="matrixLab">
+
+    <div class="section-heading">
+        <span class="eyebrow">INTERACTIVE WORKSPACE</span>
+        <h2>Put mathematics into <span>practice.</span></h2>
+        <p>
+            Enter your own values, select an operation
+            and follow the complete calculation procedure.
+        </p>
+    </div>
+
+    <div class="matrix-workspace">
+
+        <div class="matrix-panel">
+
+            <h3>Matrix A</h3>
+
+            <div class="matrix-size-controls">
+                <div>
+                    <label for="rowsA">Number of Rows</label>
+                    <select id="rowsA"></select>
+                </div>
+
+                <div>
+                    <label for="colsA">Number of Columns</label>
+                    <select id="colsA"></select>
+                </div>
+            </div>
+
+            <div class="matrix-subtitle" id="labelA"></div>
+            <div class="matrix-input-grid" id="gridA"></div>
+
+        </div>
+
+        <div class="matrix-panel">
+
+            <h3>Matrix B / RHS Vector</h3>
+
+            <div class="matrix-size-controls">
+                <div>
+                    <label for="rowsB">Number of Rows</label>
+                    <select id="rowsB"></select>
+                </div>
+
+                <div>
+                    <label for="colsB">Number of Columns</label>
+                    <select id="colsB"></select>
+                </div>
+            </div>
+
+            <div class="matrix-subtitle" id="labelB"></div>
+            <div class="matrix-input-grid" id="gridB"></div>
+
+        </div>
+
+    </div>
+
+    <div class="matrix-panel" style="margin-top:22px;">
+
+        <h3>Select Mathematical Operation</h3>
+
+        <div class="operation-controls">
+
+            <div class="full-width">
+                <label for="matrixOperation">Choose Operation</label>
+
+                <select id="matrixOperation">
+
+                    <optgroup label="Basic Matrix Operations">
+                        <option value="add">Addition (A + B)</option>
+                        <option value="subtract">Subtraction (A − B)</option>
+                        <option value="scalar">Scalar Multiplication (kA)</option>
+                        <option value="multiply">Matrix Multiplication (AB)</option>
+                        <option value="transpose">Transpose (Aᵀ)</option>
+                    </optgroup>
+
+                    <optgroup label="Square Matrix Operations">
+                        <option value="determinant">Determinant |A|</option>
+                        <option value="cofactor">Cofactor Matrix</option>
+                        <option value="adjoint">Adjoint adj(A)</option>
+                        <option value="inverse">Inverse A⁻¹</option>
+                    </optgroup>
+
+                    <optgroup label="Engineering Mathematics">
+                        <option value="system">System of Linear Equations (AX = B)</option>
+                        <option value="eigen">Eigenvalues and Eigenvectors</option>
+                    </optgroup>
+
+                </select>
+            </div>
+
+            <div id="scalarContainer" class="full-width"
+                 style="display:none;">
+
+                <label for="scalarValue">Scalar Value (k)</label>
+                <input type="number" id="scalarValue" value="2" step="any">
+
+            </div>
+
+        </div>
+
+        <p class="matrix-note" id="operationHint">
+            Select an operation to see its requirements.
+        </p>
+
+        <div class="matrix-actions">
+
+            <button class="btn btn-primary" id="calculateMatrix">
+                Calculate →
+            </button>
+
+            <button class="btn btn-secondary" id="clearMatrix">
+                Clear Values
+            </button>
+
+            <button class="btn btn-secondary" id="resetMatrix">
+                Reset Lab
+            </button>
+
+        </div>
+
+        <p class="matrix-status" id="matrixStatus">
+            Matrix Lab ready.
+        </p>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="matrix-panel" style="margin-top:22px;">
+
+        <span class="eyebrow">MATHX CALCULATION ENGINE</span>
+
+        <h3 style="margin-top:12px;">Final Answer</h3>
+
+        <div class="matrix-output" id="matrixResult" aria-live="polite">
+            <h3>Waiting for calculation...</h3>
+            <p>
+                Your final answer will appear here after
+                selecting an operation.
+            </p>
+        </div>
+
+        <div class="matrix-steps" id="matrixSteps" aria-live="polite">
+            <h3>Step-by-Step Procedure</h3>
+            <p class="matrix-note">
+                Detailed mathematical working will appear here.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<!-- REAL-WORLD APPLICATION: MATRICES -->
+
+<section class="real-world-section" id="real-world-matrices">
+
+    <div class="application-label">
+        
+    </div>
+
+    <div class="application-content">
+
+        <div class="application-text">
+
+            <span class="application-number"></span>
+
+            <h2>
+                Where Matrices
+                <span>Meet Reality.</span>
+            </h2>
+
+            <h3>3D Computer Graphics</h3>
+
+            <p>
+                Matrices are widely used in computer graphics,
+                animation and video game development. They help
+                computers manipulate objects in a three-dimensional
+                environment.
+            </p>
+
+            <p>
+                Matrix transformations allow digital objects to
+                rotate, resize and move from one position to another
+                while maintaining their mathematical structure.
+            </p>
+
+            <details class="application-details">
+                <summary>Explore the Engineering Connection</summary>
+
+                <div class="application-detail-content">
+                    <strong>How are matrices used?</strong>
+                    <ul>
+                        <li>Rotating 3D objects.</li>
+                        <li>Scaling and resizing models.</li>
+                        <li>Translating objects across a screen.</li>
+                        <li>Creating animations and virtual environments.</li>
+                    </ul>
+                </div>
+            </details>
+<img src="matrices-3d-graphics.png"
+     alt="3D Computer Graphics"
+     class="reality-image">
+        </div>
+
+        <div class="application-visual">
+            <div class="visual-circle">
+                <span class="visual-symbol">A × B</span>
+                <span class="visual-subtitle">MATRIX TRANSFORMATION</span>
+                <div class="visual-line"></div>
+                <span class="visual-equation">X' = AX</span>
+            </div>
+            <span class="visual-caption">
+                MATHEMATICS BEHIND GRAPHICS
+            </span>
+        </div>
+
+    </div>
+
+    <div class="application-bottom">
+        <span>MATHEMATICS IN DIMENSIONS</span>
+        
+    </div>
+    
+
+</section>
+
+<!-- ================= FOOTER CTA ================= -->
+
+<section class="cta-section">
+
+    <span class="eyebrow">KEEP EXPLORING</span>
+
+    <h2>Mathematics goes beyond matrices.</h2>
+
+    <p>
+        Explore vectors, calculus and differential equations
+        through the other MathX learning modules.
+    </p>
+
+    <div class="cta-buttons">
+        <a href="vectors.html" class="btn btn-primary">
+            Explore Vectors →
+        </a>
+
+        <a href="integral-de.html" class="btn btn-secondary">
+            Integral &amp; DE →
+        </a>
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <a href="index.html" class="logo">Math<span>X</span></a>
+
+    <p>Making mathematics interactive, visual, and intuitive.</p>
+
+
+</footer>
+
+
+<!-- ================= MATRIX ENGINE ================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+const EPS = 1e-9;
+
+const hints = {
+    add: "Addition requires A and B to have identical dimensions.",
+    subtract: "Subtraction requires A and B to have identical dimensions.",
+    scalar: "Enter a scalar k. Every element of A will be multiplied by k.",
+    multiply: "The number of columns of A must equal the number of rows of B.",
+    transpose: "Rows become columns. Rectangular matrices are supported.",
+    determinant: "A must be square. Expansion by cofactors is used.",
+    cofactor: "A must be square. Calculate all minors and apply cofactor signs.",
+    adjoint: "A must be square. The adjoint is the transpose of the cofactor matrix.",
+    inverse: "A must be square and have a non-zero determinant.",
+    system: "Use a square coefficient matrix A and a single-column RHS matrix B. Gaussian elimination is used.",
+    eigen: "Use a square 1×1, 2×2 or 3×3 matrix. This solver reports real eigenvalues and their eigenvectors."
+};
+
+function fillSelectors() {
+    ["rowsA","colsA","rowsB","colsB"].forEach(id => {
+        const el = $(id);
+        el.innerHTML = "";
+
+        for(let i=1;i<=5;i++) {
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = i;
+            el.appendChild(option);
+        }
+
+        el.value = 2;
+    });
+}
+
+function dims(which) {
+    return {
+        rows: Number($("rows"+which).value),
+        cols: Number($("cols"+which).value)
+    };
+}
+
+function buildGrid(which, preserve=true) {
+
+    const old = preserve ? readExisting(which) : {};
+    const {rows,cols} = dims(which);
+    const grid = $("grid"+which);
+
+    grid.innerHTML = "";
+    grid.style.setProperty("--cols",cols);
+
+    $("label"+which).textContent =
+        `${rows} × ${cols} MATRIX`;
+
+    for(let r=0;r<rows;r++) {
+        for(let c=0;c<cols;c++) {
+
+            const input = document.createElement("input");
+
+            input.type = "number";
+            input.step = "any";
+            input.id = `${which}${r}${c}`;
+            input.value = old[`${r},${c}`] ??
+                (r===c ? "1" : "0");
+
+            input.setAttribute(
+                "aria-label",
+                `Matrix ${which} row ${r+1} column ${c+1}`
+            );
+
+            grid.appendChild(input);
+        }
+    }
+}
+
+function readExisting(which) {
+    const result = {};
+    const {rows,cols} = dims(which);
+
+    for(let r=0;r<rows;r++) {
+        for(let c=0;c<cols;c++) {
+            const el = $(`${which}${r}${c}`);
+            if(el) result[`${r},${c}`] = el.value;
+        }
+    }
+
+    return result;
+}
+
+function readMatrix(which) {
+
+    const {rows,cols} = dims(which);
+    const A = [];
+
+    for(let r=0;r<rows;r++) {
+        const row = [];
+
+        for(let c=0;c<cols;c++) {
+
+            const value = $(`${which}${r}${c}`).value;
+
+            if(value.trim()==="") {
+                throw Error(
+                    `Enter a value in Matrix ${which}, row ${r+1}, column ${c+1}.`
+                );
+            }
+
+            const n = Number(value);
+
+            if(!Number.isFinite(n)) {
+                throw Error("All matrix entries must be finite numbers.");
+            }
+
+            row.push(n);
+        }
+
+        A.push(row);
+    }
+
+    return A;
+}
+
+function fmt(x) {
+    if(Math.abs(x)<EPS) return "0";
+    return Number(x.toFixed(6)).toString();
+}
+
+function matrixText(A) {
+    return A.map(row =>
+        "│  "+row.map(fmt).join("\t")+"  │"
+    ).join("\n");
+}
+
+function square(A) {
+    if(A.some(row=>row.length!==A.length))
+        throw Error("This operation requires a square matrix.");
+}
+
+function transpose(A) {
+    return A[0].map((_,j)=>A.map(row=>row[j]));
+}
+
+function add(A,B,sign=1) {
+    if(A.length!==B.length || A[0].length!==B[0].length)
+        throw Error("Both matrices must have identical dimensions.");
+
+    return A.map((row,i)=>row.map((x,j)=>x+sign*B[i][j]));
+}
+
+function scale(A,k) {
+    return A.map(row=>row.map(x=>x*k));
+}
+
+function multiply(A,B) {
+    if(A[0].length!==B.length)
+        throw Error("Columns of A must equal rows of B.");
+
+    return A.map(row=>
+        B[0].map((_,j)=>
+            row.reduce((sum,x,k)=>sum+x*B[k][j],0)
+        )
+    );
+}
+
+function minor(A,i,j) {
+    return A.filter((_,r)=>r!==i)
+        .map(row=>row.filter((_,c)=>c!==j));
+}
+
+
+/* DETERMINANT WITH COFACTOR EXPANSION */
+
+function det(A,steps=[],depth=0) {
+
+    square(A);
+
+    const n=A.length;
+    const prefix="  ".repeat(depth);
+
+    if(n===1) {
+        steps.push(prefix+`For a 1×1 matrix, determinant = ${fmt(A[0][0])}.`);
+        return A[0][0];
+    }
+
+    if(n===2) {
+
+        const a=A[0][0], b=A[0][1];
+        const c=A[1][0], d=A[1][1];
+
+        steps.push(prefix+
+            `For a 2×2 matrix, |A| = ad − bc.`);
+        steps.push(prefix+
+            `Substitute: (${fmt(a)} × ${fmt(d)}) − (${fmt(b)} × ${fmt(c)}).`);
+
+        return a*d-b*c;
+    }
+
+    steps.push(prefix+
+        `Expand along the first row of the ${n}×${n} matrix.`);
+
+    let answer=0;
+
+    for(let j=0;j<n;j++) {
+
+        const m=minor(A,0,j);
+        const sign=j%2===0?1:-1;
+        const minorDet=det(m,steps,depth+1);
+        const term=sign*A[0][j]*minorDet;
+
+        steps.push(prefix+
+            `Term ${j+1}: (${sign===1?"+":"−"}) ${fmt(A[0][j])} × ${fmt(minorDet)} = ${fmt(term)}.`);
+
+        answer+=term;
+    }
+
+    steps.push(prefix+
+        `Adding the terms gives determinant = ${fmt(answer)}.`);
+
+    return answer;
+}
+
+
+/* COFACTOR AND ADJOINT */
+
+function cofactors(A,steps=[]) {
+
+    square(A);
+
+    const n=A.length;
+
+    if(n===1) {
+        steps.push("The cofactor of the only element of a 1×1 matrix is 1.");
+        return [[1]];
+    }
+
+    const C=[];
+
+    for(let i=0;i<n;i++) {
+
+        const row=[];
+
+        for(let j=0;j<n;j++) {
+
+            const m=minor(A,i,j);
+            const minorSteps=[];
+            const mdet=det(m,minorSteps);
+
+            const sign=(-1)**(i+j);
+            const value=sign*mdet;
+
+            steps.push(
+                `Cofactor C${i+1}${j+1}: Delete row ${i+1} and column ${j+1}.`
+            );
+
+            steps.push(
+                `Minor determinant = ${fmt(mdet)}; sign = ${sign===1?"+":"−"}; cofactor = ${fmt(value)}.`
+            );
+
+            row.push(value);
+        }
+
+        C.push(row);
+    }
+
+    steps.push("The cofactor matrix is:");
+    steps.push(matrixText(C));
+
+    return C;
+}
+
+function adj(A,steps=[]) {
+    const C=cofactors(A,steps);
+    const result=transpose(C);
+
+    steps.push("Transpose the cofactor matrix.");
+    steps.push("adj(A) =");
+    steps.push(matrixText(result));
+
+    return result;
+}
+
+function inv(A,steps=[]) {
+
+    square(A);
+
+    const d=det(A,steps);
+
+    steps.push(`Calculated determinant: |A| = ${fmt(d)}.`);
+
+    if(Math.abs(d)<EPS)
+        throw Error("The determinant is zero. Therefore, the inverse does not exist.");
+
+    const adjA=adj(A,steps);
+
+    steps.push("Use the formula A⁻¹ = adj(A) / |A|.");
+    steps.push(`Divide every element by ${fmt(d)}.`);
+
+    return scale(adjA,1/d);
+}
+
+
+/* GAUSSIAN ELIMINATION */
+
+function solveSystem(A,B,steps) {
+
+    square(A);
+
+    if(B.length!==A.length || B[0].length!==1)
+        throw Error("For AX = B, B must be a single column with the same number of rows as A.");
+
+    const n=A.length;
+    const M=A.map((row,i)=>[...row,B[i][0]]);
+
+    steps.push("Step 1: Form the augmented matrix [A | B].");
+    steps.push(matrixText(M));
+
+    for(let col=0;col<n;col++) {
+
+        let pivot=col;
+
+        for(let r=col+1;r<n;r++) {
+            if(Math.abs(M[r][col])>Math.abs(M[pivot][col]))
+                pivot=r;
+        }
+
+        if(Math.abs(M[pivot][col])<EPS) {
+
+            if(pivot!==col) {
+                [M[pivot],M[col]]=[M[col],M[pivot]];
+            }
+
+            steps.push(
+                `No non-zero pivot exists in column ${col+1}. Check the rank of the system.`
+            );
+
+            continue;
+        }
+
+        if(pivot!==col) {
+            [M[pivot],M[col]]=[M[col],M[pivot]];
+
+            steps.push(
+                `R${col+1} ↔ R${pivot+1}: interchange rows.`
+            );
+
+            steps.push(matrixText(M));
+        }
+
+        const p=M[col][col];
+
+        for(let j=col;j<=n;j++) M[col][j]/=p;
+
+        steps.push(
+            `Divide R${col+1} by pivot ${fmt(p)} to make the leading element 1.`
+        );
+
+        steps.push(matrixText(M));
+
+        for(let r=0;r<n;r++) {
+
+            if(r===col) continue;
+
+            const factor=M[r][col];
+
+            if(Math.abs(factor)<EPS) continue;
+
+            for(let j=col;j<=n;j++)
+                M[r][j]-=factor*M[col][j];
+
+            steps.push(
+                `R${r+1} → R${r+1} − (${fmt(factor)})R${col+1}.`
+            );
+
+            steps.push(matrixText(M));
+        }
+    }
+
+    for(let r=0;r<n;r++) {
+
+        const zeroCoefficients=M[r].slice(0,n)
+            .every(x=>Math.abs(x)<EPS);
+
+        if(zeroCoefficients && Math.abs(M[r][n])>EPS) {
+            throw Error("The system is inconsistent. No solution exists.");
+        }
+    }
+
+    const pivots=[];
+
+    for(let r=0;r<n;r++) {
+        const pivot=M[r].slice(0,n)
+            .findIndex(x=>Math.abs(x)>EPS);
+
+        if(pivot!==-1) pivots.push(pivot);
+    }
+
+    if(new Set(pivots).size<n) {
+        throw Error(
+            "The system has infinitely many solutions or free variables. A unique solution cannot be displayed."
+        );
+    }
+
+    const X=M.map(row=>[row[n]]);
+
+    steps.push("Final reduced row-echelon form:");
+    steps.push(matrixText(M));
+
+    steps.push("Read the final values from the last column:");
+
+    X.forEach((row,i)=>{
+        steps.push(`x${i+1} = ${fmt(row[0])}.`);
+    });
+
+    return X;
+}
+
+
+/* EIGENVALUE ROOT CALCULATIONS */
+
+function cubicRealRoots(a,b,c,d) {
+
+    b/=a;
+    c/=a;
+    d/=a;
+
+    const p=c-b*b/3;
+    const q=2*b*b*b/27-b*c/3+d;
+
+    const disc=q*q/4+p*p*p/27;
+
+    if(disc>EPS) {
+
+        const u=Math.cbrt(-q/2+Math.sqrt(disc));
+        const v=Math.cbrt(-q/2-Math.sqrt(disc));
+
+        return [u+v-b/3];
+    }
+
+    if(Math.abs(p)<EPS) return [-b/3];
+
+    const radius=2*Math.sqrt(Math.max(0,-p/3));
+
+    const angle=Math.acos(
+        Math.max(-1,Math.min(1,
+            (3*q/(2*p))*Math.sqrt(-3/p)
+        ))
+    )/3;
+
+    return [0,1,2].map(k=>
+        radius*Math.cos(angle-2*Math.PI*k/3)-b/3
+    );
+}
+
+
+/* NULLSPACE / EIGENVECTOR */
+
+function nullVector(M,steps) {
+
+    const A=M.map(row=>row.slice());
+    const rows=A.length;
+    const cols=A[0].length;
+
+    let r=0;
+    const pivotCols=[];
+
+    for(let c=0;c<cols && r<rows;c++) {
+
+        let best=r;
+
+        for(let i=r+1;i<rows;i++) {
+            if(Math.abs(A[i][c])>Math.abs(A[best][c]))
+                best=i;
+        }
+
+        if(Math.abs(A[best][c])<EPS) continue;
+
+        if(best!==r) {
+            [A[best],A[r]]=[A[r],A[best]];
+        }
+
+        const p=A[r][c];
+
+        for(let j=0;j<cols;j++) A[r][j]/=p;
+
+        for(let i=0;i<rows;i++) {
+
+            if(i===r) continue;
+
+            const f=A[i][c];
+
+            for(let j=0;j<cols;j++)
+                A[i][j]-=f*A[r][j];
+        }
+
+        pivotCols.push(c);
+        r++;
+    }
+
+    steps.push("Reduce (A − λI) to row-echelon form:");
+    steps.push(matrixText(A));
+
+    const free=[];
+
+    for(let c=0;c<cols;c++) {
+        if(!pivotCols.includes(c)) free.push(c);
+    }
+
+    if(free.length===0)
+        throw Error("Could not obtain a non-zero eigenvector numerically.");
+
+    const x=Array(cols).fill(0);
+    x[free[0]]=1;
+
+    for(let i=pivotCols.length-1;i>=0;i--) {
+
+        const c=pivotCols[i];
+
+        let sum=0;
+
+        for(let j=c+1;j<cols;j++)
+            sum+=A[i][j]*x[j];
+
+        x[c]=-sum;
+    }
+
+    const norm=Math.sqrt(x.reduce((s,v)=>s+v*v,0));
+
+    if(norm<EPS)
+        throw Error("Could not calculate an eigenvector.");
+
+    return x.map(v=>v/norm);
+}
+
+
+function eigen(A,steps) {
+
+    square(A);
+
+    const n=A.length;
+
+    if(n>3)
+        throw Error("Eigenvalue calculations are supported for matrices up to 3×3 in this version.");
+
+    steps.push("Step 1: Start with the characteristic equation |A − λI| = 0.");
+
+    let roots=[];
+
+    if(n===1) {
+
+        roots=[A[0][0]];
+
+        steps.push("For a 1×1 matrix, the only eigenvalue is its single element.");
+
+    }
+
+    if(n===2) {
+
+        const [[a,b],[c,d]]=A;
+
+        const trace=a+d;
+        const determinant=a*d-b*c;
+        const disc=trace*trace-4*determinant;
+
+        steps.push("Step 2: Expand the characteristic determinant.");
+        steps.push(
+            `|A − λI| = ( ${fmt(a)} − λ )( ${fmt(d)} − λ ) − (${fmt(b)} × ${fmt(c)}).`
+        );
+
+        steps.push(
+            `Characteristic equation: λ² − (${fmt(trace)})λ + (${fmt(determinant)}) = 0.`
+        );
+
+        if(disc<-EPS)
+            throw Error("This matrix has complex eigenvalues. This version displays real eigenvalues only.");
+
+        const root=Math.sqrt(Math.max(0,disc));
+
+        roots=[
+            (trace+root)/2,
+            (trace-root)/2
+        ];
+
+    }
+
+    if(n===3) {
+
+        const trace=A[0][0]+A[1][1]+A[2][2];
+
+        const c2=
+            A[0][0]*A[1][1]+
+            A[0][0]*A[2][2]+
+            A[1][1]*A[2][2]-
+            A[0][1]*A[1][0]-
+            A[0][2]*A[2][0]-
+            A[1][2]*A[2][1];
+
+        const determinant=det(A,steps);
+
+        steps.push("Step 2: Form the characteristic polynomial.");
+        steps.push(
+            `λ³ − (${fmt(trace)})λ² + (${fmt(c2)})λ − (${fmt(determinant)}) = 0.`
+        );
+
+        roots=cubicRealRoots(1,-trace,c2,-determinant);
+
+        const reconstructed=roots.reduce(
+            (sum,x)=>sum+x,0
+        );
+
+        if(!roots.every(Number.isFinite))
+            throw Error("Unable to calculate real eigenvalues for this matrix.");
+
+        if(Math.abs(reconstructed-trace)>1e-5)
+            throw Error("The characteristic roots could not be verified accurately. Try a simpler matrix.");
+
+    }
+
+    steps.push("Step 3: Solve the characteristic equation.");
+
+    roots.forEach((lambda,i)=>{
+        steps.push(`Eigenvalue ${i+1}: λ${i+1} = ${fmt(lambda)}.`);
+    });
+
+    const results=[];
+
+    roots.forEach((lambda,i)=>{
+
+        const M=A.map((row,r)=>
+            row.map((value,c)=>
+                value-(r===c?lambda:0)
+            )
+        );
+
+        steps.push(`Step 4.${i+1}: Find the eigenvector for λ = ${fmt(lambda)}.`);
+        steps.push(`Form A − λI:`);
+        steps.push(matrixText(M));
+
+        steps.push("Solve (A − λI)X = 0 using row reduction.");
+
+        const vector=nullVector(M,steps);
+
+        steps.push(
+            `Corresponding normalized eigenvector: [${vector.map(fmt).join(", ")}]ᵀ.`
+        );
+
+        results.push({lambda,vector});
+
+    });
+
+    return results;
+}
+
+
+/* RESULT RENDERING */
+
+function render(title,content,steps) {
+
+    const output=$("matrixResult");
+    output.innerHTML="";
+
+    const heading=document.createElement("h3");
+    heading.textContent=title;
+
+    const pre=document.createElement("pre");
+    pre.textContent=content;
+
+    output.append(heading,pre);
+
+    const panel=$("matrixSteps");
+    panel.innerHTML="";
+
+    const h=document.createElement("h3");
+    h.textContent="Complete Step-by-Step Procedure";
+    panel.appendChild(h);
+
+    steps.forEach((step,i)=>{
+
+        const item=document.createElement("div");
+        item.className="step-item";
+
+        const number=document.createElement("span");
+        number.className="step-number";
+        number.textContent=`STEP ${i+1}  `;
+
+        const text=document.createTextNode(step);
+
+        item.append(number,text);
+        panel.appendChild(item);
+
+    });
+
+    $("matrixStatus").textContent=
+        "Calculation completed successfully.";
+}
+
+
+/* OPERATION HINT */
+
+$("matrixOperation").addEventListener("change",function(){
+
+    const op=this.value;
+
+    $("scalarContainer").style.display=
+        op==="scalar"?"block":"none";
+
+    $("operationHint").textContent=hints[op];
+
+});
+
+
+/* CALCULATION */
+
+$("calculateMatrix").addEventListener("click",()=>{
+
+    try {
+
+        const A=readMatrix("A");
+        const B=readMatrix("B");
+
+        const op=$("matrixOperation").value;
+
+        const steps=[];
+        let result;
+        let title;
+
+        steps.push("Given Matrix A:");
+        steps.push(matrixText(A));
+
+        if(["add","subtract","multiply","system"].includes(op)) {
+            steps.push("Given Matrix B:");
+            steps.push(matrixText(B));
+        }
+
+        switch(op) {
+
+            case "add":
+                steps.push("Step: Add corresponding elements of A and B.");
+                result=add(A,B);
+                title="Matrix Addition (A + B)";
+                break;
+
+            case "subtract":
+                steps.push("Step: Subtract corresponding elements of B from A.");
+                result=add(A,B,-1);
+                title="Matrix Subtraction (A − B)";
+                break;
+
+            case "scalar": {
+
+                const raw=$("scalarValue").value;
+
+                if(raw.trim()==="")
+                    throw Error("Enter a scalar value.");
+
+                const k=Number(raw);
+
+                if(!Number.isFinite(k))
+                    throw Error("Enter a valid scalar.");
+
+                steps.push(`Given scalar k = ${fmt(k)}.`);
+                steps.push("Multiply each element of A by k.");
+
+                result=scale(A,k);
+                title="Scalar Multiplication (kA)";
+                break;
+            }
+
+            case "multiply":
+
+                if(A[0].length!==B.length)
+                    throw Error("Columns of A must equal rows of B.");
+
+                steps.push("Use row-by-column multiplication.");
+
+                result=multiply(A,B);
+
+                for(let i=0;i<A.length;i++) {
+                    for(let j=0;j<B[0].length;j++) {
+
+                        const terms=A[i].map((x,k)=>
+                            `(${fmt(x)} × ${fmt(B[k][j])})`
+                        );
+
+                        const value=result[i][j];
+
+                        steps.push(
+                            `Element (${i+1},${j+1}): ${terms.join(" + ")} = ${fmt(value)}.`
+                        );
+                    }
+                }
+
+                title="Matrix Multiplication (AB)";
+                break;
+
+            case "transpose":
+
+                steps.push("Interchange rows and columns.");
+
+                result=transpose(A);
+                title="Transpose of A (Aᵀ)";
+                break;
+
+            case "determinant": {
+
+                const d=det(A,steps);
+
+                result=null;
+                title="Determinant of A";
+
+                render(
+                    title,
+                    `|A| = ${fmt(d)}`,
+                    steps
+                );
+
+                return;
+            }
+
+            case "cofactor":
+
+                result=cofactors(A,steps);
+                title="Cofactor Matrix";
+                break;
+
+            case "adjoint":
+
+                result=adj(A,steps);
+                title="Adjoint of A";
+                break;
+
+            case "inverse":
+
+                result=inv(A,steps);
+                title="Inverse of A";
+                break;
+
+            case "system": {
+
+                result=solveSystem(A,B,steps);
+                title="Solution of AX = B";
+
+                steps.push("Verify by substituting the solution into AX = B.");
+
+                const check=multiply(A,result);
+
+                steps.push("Calculated AX:");
+                steps.push(matrixText(check));
+
+                steps.push("Original B:");
+                steps.push(matrixText(B));
+
+                break;
+            }
+
+            case "eigen": {
+
+                const results=eigen(A,steps);
+
+                const text=results.map((item,i)=>
+                    `λ${i+1} = ${fmt(item.lambda)}\n`+
+                    `Eigenvector X${i+1} = [${item.vector.map(fmt).join(", ")}]ᵀ`
+                ).join("\n\n");
+
+                render(
+                    "Eigenvalues and Eigenvectors",
+                    text,
+                    steps
+                );
+
+                return;
+            }
+
+        }
+
+        steps.push("Final answer:");
+        steps.push(matrixText(result));
+
+        render(title,matrixText(result),steps);
+
+    } catch(error) {
+
+        $("matrixResult").innerHTML="";
+
+        const h=document.createElement("h3");
+        h.textContent="Calculation Error";
+
+        const p=document.createElement("p");
+        p.style.color="#ff8585";
+        p.textContent=error.message;
+
+        $("matrixResult").append(h,p);
+
+        $("matrixSteps").innerHTML=
+            "<h3>Check the mathematical conditions</h3>";
+
+        $("matrixStatus").textContent=
+            "Calculation could not be completed.";
+
+    }
+
+});
+
+
+/* DIMENSION CHANGES */
+
+["rowsA","colsA","rowsB","colsB"].forEach(id=>{
+
+    $(id).addEventListener("change",()=>{
+
+        buildGrid(id.endsWith("A")?"A":"B",true);
+
+    });
+
+});
+
+
+/* CLEAR */
+
+$("clearMatrix").addEventListener("click",()=>{
+
+    ["A","B"].forEach(which=>{
+
+        const {rows,cols}=dims(which);
+
+        for(let r=0;r<rows;r++) {
+            for(let c=0;c<cols;c++) {
+                $(`${which}${r}${c}`).value="";
+            }
+        }
+
+    });
+
+    $("matrixResult").innerHTML=
+        "<h3>Values cleared</h3><p>Enter new values to continue.</p>";
+
+    $("matrixSteps").innerHTML=
+        "<h3>Step-by-Step Procedure</h3><p>Waiting for new calculation.</p>";
+
+    $("matrixStatus").textContent="Matrix values cleared.";
+
+});
+
+
+/* RESET */
+
+$("resetMatrix").addEventListener("click",()=>{
+
+    ["rowsA","colsA","rowsB","colsB"].forEach(id=>{
+        $(id).value=2;
+    });
+
+    buildGrid("A",false);
+    buildGrid("B",false);
+
+    $("matrixOperation").value="add";
+    $("scalarValue").value=2;
+    $("scalarContainer").style.display="none";
+    $("operationHint").textContent=hints.add;
+
+    $("matrixResult").innerHTML=
+        "<h3>Waiting for calculation...</h3>";
+
+    $("matrixSteps").innerHTML=
+        "<h3>Step-by-Step Procedure</h3>";
+
+    $("matrixStatus").textContent="Matrix Lab reset.";
+
+});
+
+
+/* INITIALISE */
+
+fillSelectors();
+buildGrid("A",false);
+buildGrid("B",false);
+
+$("operationHint").textContent=hints.add;
+
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

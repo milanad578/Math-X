@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathX | Vector Calculus</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+ <div class="logo">Math<span>X</span></div>
+ <button id="menuToggle" aria-label="Menu">☰</button>
+ <nav id="navLinks">
+  <a href="index.html">Home</a>
+  <a href="calculus.html">Calculus</a>
+  <a href="matrices.html">Matrices</a>
+  <a href="vectors.html" class="active">Vectors</a>
+  <a href="integral-de.html">Integral &amp; DE</a>
+ </nav>
+ <button id="themeToggle" aria-label="Toggle theme">◐</button>
+</header>
+
+<main class="vx-container">
+
+<section class="vx-hero">
+ <div class="vx-label">MATHX • ENGINEERING MATHEMATICS MODULE 2</div>
+ <h1>Vector Calculus.</h1>
+ <p>Understand the language of vector fields, explore the mathematics behind gradient, divergence and curl, and discover how different coordinate systems describe space.</p>
+ <p><strong>Learn → Explore → Experiment</strong></p>
+</section>
+
+<!-- STAGE 1 -->
+<section class="vx-section" id="stage1">
+ <div class="vx-section-heading">
+  <span class="vx-stage-number">STAGE 01</span>
+  <h2>Vector calculus</h2>
+  <p class="vx-muted">The three fundamental operations used to study scalar and vector fields.</p>
+ </div>
+
+ <div class="vx-grid">
+  <article class="vx-card">
+   <h3>01. Gradient</h3>
+   <p>The gradient of a scalar field is a vector that points in the direction of maximum increase.</p>
+   <div class="vx-formula">∇φ = (∂φ/∂x)i + (∂φ/∂y)j + (∂φ/∂z)k</div>
+  </article>
+
+  <article class="vx-card">
+   <h3>02. Divergence</h3>
+   <p>Divergence measures the net outward flow of a vector field at a point. Its result is a scalar.</p>
+   <div class="vx-formula">∇ · F = ∂P/∂x + ∂Q/∂y + ∂R/∂z</div>
+  </article>
+
+  <article class="vx-card">
+   <h3>03. Curl</h3>
+   <p>Curl measures the local rotational tendency of a vector field. Its result is a vector.</p>
+   <div class="vx-formula">∇ × F = (Rᵧ−Qᶻ)i + (Pᶻ−Rₓ)j + (Qₓ−Pᵧ)k</div>
+  </article>
+ </div>
+
+ <div class="vx-stage">
+  <h3>Special vector fields</h3>
+  <p class="vx-muted">These two properties are identified using divergence and curl.</p>
+  <div class="vx-grid">
+   <article class="vx-card">
+    <h3>Solenoidal vector field</h3>
+    <p>A vector field is called solenoidal if its divergence is zero.</p>
+    <div class="vx-formula">∇ · F = 0</div>
+   </article>
+   <article class="vx-card">
+    <h3>Irrotational vector field</h3>
+    <p>A vector field is called irrotational if its curl is zero.</p>
+    <div class="vx-formula">∇ × F = 0</div>
+   </article>
+  </div>
+ </div>
+
+ <div class="vx-stage">
+  <h3>Try the vector field calculator</h3>
+  <p class="vx-muted">Enter two vectors and calculate their magnitude, dot product, cross product and angle.</p>
+
+  <div class="vx-calculator">
+   <div>
+    <h3>Vector A</h3>
+    <div class="vx-input-grid">
+     <div class="vx-field"><label for="aX">X</label><input id="aX" type="number" value="2" step="any"></div>
+     <div class="vx-field"><label for="aY">Y</label><input id="aY" type="number" value="3" step="any"></div>
+     <div class="vx-field"><label for="aZ">Z</label><input id="aZ" type="number" value="4" step="any"></div>
+    </div>
+
+    <h3>Vector B</h3>
+    <div class="vx-input-grid">
+     <div class="vx-field"><label for="bX">X</label><input id="bX" type="number" value="1" step="any"></div>
+     <div class="vx-field"><label for="bY">Y</label><input id="bY" type="number" value="2" step="any"></div>
+     <div class="vx-field"><label for="bZ">Z</label><input id="bZ" type="number" value="3" step="any"></div>
+    </div>
+
+    <button class="vx-btn" id="calculateVectors" type="button">Calculate ↗</button>
+    <button class="vx-btn secondary" id="resetVectors" type="button">Reset example</button>
+    <div class="vx-output" id="vectorResults" aria-live="polite">Enter values and press Calculate.</div>
+   </div>
+
+   <div>
+    <h3>Live vector display</h3>
+    <p class="vx-muted">The graph displays the x-y components of both vectors.</p>
+    <div class="vx-canvas-box"><canvas id="vxGraph"></canvas></div>
+    <p class="vx-muted">Purple: A · Teal: B</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="vx-section" id="stage2">
+ <div class="vx-section-heading">
+  <span class="vx-stage-number">STAGE 02</span>
+  <h2>Definitions and concepts</h2>
+  <p class="vx-muted">Important definitions and formulas from the remaining Module 2 topics.</p>
+ </div>
+
+ <div class="vx-tabs">
+  <button class="vx-tab active" data-panel="fieldsPanel" type="button">Fields &amp; derivatives</button>
+  <button class="vx-tab" data-panel="potentialPanel" type="button">Potential &amp; interpolation</button>
+  <button class="vx-tab" data-panel="polarPanel" type="button">Polar concepts</button>
+  <button class="vx-tab" data-panel="curviPanel" type="button">Curvilinear basics</button>
+ </div>
+
+ <div class="vx-panel active" id="fieldsPanel">
+  <div class="vx-grid">
+   <article class="vx-card">
+    <h3>Scalar field</h3>
+    <p>A scalar value is assigned to every point in a region of space.</p>
+    <div class="vx-formula">φ = φ(x,y,z)</div>
+   </article>
+   <article class="vx-card">
+    <h3>Vector field</h3>
+    <p>A vector is assigned to every point in a region of space.</p>
+    <div class="vx-formula">F = P i + Q j + R k</div>
+   </article>
+   <article class="vx-card">
+    <h3>Directional derivative</h3>
+    <p>Measures the rate of change of a scalar field in a specified unit direction.</p>
+    <div class="vx-formula">Dᵤφ = ∇φ · u</div>
+   </article>
+  </div>
+ </div>
+
+ <div class="vx-panel" id="potentialPanel">
+  <div class="vx-grid">
+   <article class="vx-card">
+    <h3>Scalar potential</h3>
+    <p>A scalar function whose gradient produces a given vector field.</p>
+    <div class="vx-formula">F = ∇φ</div>
+   </article>
+   <article class="vx-card">
+    <h3>Interpolation</h3>
+    <p>A mathematical method used to estimate an unknown value between known data points.</p>
+    <div class="vx-formula">y = y₀ + [(x−x₀)/(x₁−x₀)](y₁−y₀)</div>
+   </article>
+  </div>
+ </div>
+
+ <div class="vx-panel" id="polarPanel">
+  <div class="vx-grid">
+   <article class="vx-card">
+    <h3>Polar coordinates</h3>
+    <p>A two-dimensional coordinate system in which a point is represented by distance r from the origin and angle θ.</p>
+    <div class="vx-formula">x = r cos θ<br>y = r sin θ</div>
+   </article>
+   <article class="vx-card">
+    <h3>Polar curves</h3>
+    <p>A curve represented by an equation relating the radius and angle.</p>
+    <div class="vx-formula">r = f(θ)</div>
+   </article>
+  </div>
+ </div>
+
+ <div class="vx-panel" id="curviPanel">
+  <div class="vx-grid">
+   <article class="vx-card">
+    <h3>Curvilinear coordinates</h3>
+    <p>A coordinate system that uses curved coordinate surfaces to locate a point.</p>
+    <div class="vx-formula">(q₁, q₂, q₃)</div>
+   </article>
+   <article class="vx-card">
+    <h3>Scale factors</h3>
+    <p>They describe the physical distance corresponding to a small change in a coordinate.</p>
+    <div class="vx-formula">hᵢ = |∂r/∂qᵢ|</div>
+   </article>
+   <article class="vx-card">
+    <h3>Base vectors</h3>
+    <p>Unit vectors that indicate the positive direction of each coordinate axis.</p>
+    <div class="vx-formula">eᵢ = (1/hᵢ)(∂r/∂qᵢ)</div>
+   </article>
+   <article class="vx-card">
+    <h3>Orthogonality</h3>
+    <p>A coordinate system is orthogonal when its coordinate directions are mutually perpendicular.</p>
+    <div class="vx-formula">eᵢ · eⱼ = 0, i ≠ j</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="vx-section" id="stage3">
+ <div class="vx-section-heading">
+  <span class="vx-stage-number">STAGE 03</span>
+  <h2>Interactive coordinate explorer</h2>
+  <p class="vx-muted">Explore all three coordinate systems and convert a point between them.</p>
+ </div>
+
+ <div class="vx-tabs">
+  <button class="vx-tab active" data-panel="cartPanel" type="button">Cartesian</button>
+  <button class="vx-tab" data-panel="cylPanel" type="button">Cylindrical</button>
+  <button class="vx-tab" data-panel="sphPanel" type="button">Spherical polar</button>
+ </div>
+
+ <div class="vx-panel active" id="cartPanel">
+  <div class="vx-coordinate-grid">
+   <div class="vx-card">
+    <h3>Cartesian coordinates (x, y, z)</h3>
+    <p class="vx-muted">A point is represented by its distances along three mutually perpendicular axes.</p>
+    <div class="vx-formula">Position vector = x i + y j + z k</div>
+    <div class="vx-formula">Scale factors: hₓ = 1, hᵧ = 1, hᶻ = 1</div>
+   </div>
+   <div class="vx-coordinate-visual">
+    <svg viewBox="0 0 300 230" role="img" aria-label="Cartesian coordinate axes">
+     <line x1="145" y1="180" x2="270" y2="180"/>
+     <line x1="145" y1="180" x2="65" y2="105"/>
+     <line x1="145" y1="180" x2="145" y2="20"/>
+     <circle cx="145" cy="180" r="5"/>
+     <text x="275" y="185">X</text><text x="50" y="100">Y</text><text x="153" y="20">Z</text>
+     <text x="153" y="198">O</text>
+    </svg>
+   </div>
+  </div>
+ </div>
+
+ <div class="vx-panel" id="cylPanel">
+  <div class="vx-coordinate-grid">
+   <div class="vx-card">
+    <h3>Cylindrical coordinates (r, θ, z)</h3>
+    <p class="vx-muted">A three-dimensional system formed by extending two-dimensional polar coordinates along the z-axis.</p>
+    <div class="vx-formula">x = r cos θ<br>y = r sin θ<br>z = z</div>
+    <div class="vx-formula">hᵣ = 1, hθ = r, hᶻ = 1</div>
+   </div>
+   <div class="vx-coordinate-visual">
+    <svg viewBox="0 0 300 230" role="img" aria-label="Cylindrical coordinate system">
+     <ellipse cx="145" cy="175" rx="85" ry="25" fill="none" stroke="#6558e8" stroke-width="2"/>
+     <ellipse cx="145" cy="70" rx="85" ry="25" fill="none" stroke="#6558e8" stroke-width="2"/>
+     <line x1="60" y1="70" x2="60" y2="175"/>
+     <line x1="230" y1="70" x2="230" y2="175"/>
+     <line x1="145" y1="175" x2="225" y2="175"/>
+     <line x1="145" y1="175" x2="145" y2="70"/>
+     <circle cx="145" cy="175" r="4"/>
+     <text x="230" y="180">r</text><text x="153" y="60">z</text>
+     <text x="160" y="200">θ</text>
+    </svg>
+   </div>
+  </div>
+ </div>
+
+ <div class="vx-panel" id="sphPanel">
+  <div class="vx-coordinate-grid">
+   <div class="vx-card">
+    <h3>Spherical polar coordinates (r, θ, φ)</h3>
+    <p class="vx-muted">A point is represented by its radial distance, polar angle and azimuthal angle.</p>
+    <div class="vx-formula">x = r sin θ cos φ<br>y = r sin θ sin φ<br>z = r cos θ</div>
+    <div class="vx-formula">hᵣ = 1, hθ = r, hφ = r sin θ</div>
+   </div>
+   <div class="vx-coordinate-visual">
+    <svg viewBox="0 0 300 230" role="img" aria-label="Spherical polar coordinate system">
+     <circle cx="145" cy="115" r="80" fill="none" stroke="#6558e8" stroke-width="2"/>
+     <ellipse cx="145" cy="115" rx="80" ry="25" fill="none" stroke="#6558e8" stroke-width="2"/>
+     <line x1="145" y1="115" x2="145" y2="25"/>
+     <line x1="145" y1="115" x2="215" y2="75"/>
+     <line x1="145" y1="115" x2="230" y2="115"/>
+     <circle cx="145" cy="115" r="4"/>
+     <text x="151" y="23">z</text><text x="220" y="70">r</text>
+     <text x="235" y="120">x</text><text x="150" y="135">θ</text>
+    </svg>
+   </div>
+  </div>
+ </div>
+
+ <div class="vx-stage">
+  <h3>Live coordinate converter</h3>
+  <p class="vx-muted">Enter Cartesian coordinates. The converter calculates cylindrical and spherical coordinates instantly when you press Convert.</p>
+
+  <div class="vx-input-grid">
+   <div class="vx-field"><label for="coordX">X</label><input id="coordX" type="number" value="3" step="any"></div>
+   <div class="vx-field"><label for="coordY">Y</label><input id="coordY" type="number" value="4" step="any"></div>
+   <div class="vx-field"><label for="coordZ">Z</label><input id="coordZ" type="number" value="5" step="any"></div>
+  </div>
+  <button class="vx-btn" id="convertCoordinates" type="button">Convert coordinates ↗</button>
+
+  <div class="vx-output" id="coordinateResults" aria-live="polite">
+   Your coordinate conversions will appear here.
+  </div>
+  <div class="vx-note" style="margin-top:15px">
+   Angle convention: θ is measured from the positive z-axis and φ is measured in the xy-plane from the positive x-axis. Angles are displayed in degrees.
+  </div>
+ </div>
+
+</section>
+<!-- REAL-WORLD APPLICATION: VECTOR CALCULUS -->
+
+<section class="real-world-section" id="real-world-vectors">
+
+    <div class="application-label">
+        
+    </div>
+
+    <div class="application-content">
+
+        <div class="application-text">
+
+            <span class="application-number"></span>
+
+            <h2>
+                Where Vectors
+                <span>Meet Reality.</span>
+            </h2>
+
+            <h3>Weather Forecasting</h3>
+
+            <p>
+                Vector calculus helps meteorologists understand
+                atmospheric movement and changing weather conditions.
+                Wind can be represented using vector fields that
+                describe its speed and direction.
+            </p>
+
+            <p>
+                Mathematical operations such as gradient, divergence
+                and curl help analyse how atmospheric quantities
+                change and how air flows through different regions.
+            </p>
+
+            <details class="application-details">
+                <summary>Explore the Engineering Connection</summary>
+
+                <div class="application-detail-content">
+                    <strong>How is vector calculus used?</strong>
+                    <ul>
+                        <li>Representing wind speed and direction.</li>
+                        <li>Studying atmospheric airflow.</li>
+                        <li>Analysing changes in pressure and temperature.</li>
+                        <li>Understanding circulation and fluid movement.</li>
+                    </ul>
+                </div>
+            </details>
+<img src="vectors-weather-forecasting.png"
+     alt="Weather Forecasting"
+     class="reality-image">
+        </div>
+
+        <div class="application-visual">
+            <div class="visual-circle">
+                <span class="visual-symbol">∇F</span>
+                <span class="visual-subtitle">VECTOR FIELD</span>
+                <div class="visual-line"></div>
+                <span class="visual-equation">F = Pi + Qj</span>
+            </div>
+            <span class="visual-caption">
+                MATHEMATICS BEHIND WEATHER
+            </span>
+        </div>
+
+    </div>
+
+    <div class="application-bottom">
+        <span>MATHEMATICS IN MOVEMENT</span>
+        
+    </div>
+
+</section>
+<footer class="footer">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+    <p>Making mathematics interactive, visual, and intuitive.</p>
+    
+</footer>
+ 
+ 
+</div>
+
+</main>
+
+<script src="script.js"></script>
+
+<script>
+/* TABS: each button opens only its matching panel */
+document.querySelectorAll(".vx-tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const container=button.closest(".vx-section");
+  container.querySelectorAll(".vx-tab").forEach(tab=>tab.classList.remove("active"));
+  container.querySelectorAll(".vx-panel").forEach(panel=>panel.classList.remove("active"));
+  button.classList.add("active");
+  const panel=document.getElementById(button.dataset.panel);
+  if(panel) panel.classList.add("active");
+ });
+});
+
+/* VECTOR CALCULATOR */
+const vxElement=id=>document.getElementById(id);
+const vxNum=id=>{
+ const value=vxElement(id).value.trim();
+ if(value==="") throw new Error("Please fill in all six vector components.");
+ const number=Number(value);
+ if(!Number.isFinite(number)) throw new Error("Please enter valid numbers.");
+ return number;
+};
+const vxMag=v=>Math.sqrt(v.reduce((s,n)=>s+n*n,0));
+const vxDot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
+const vxCross=(a,b)=>[
+ a[1]*b[2]-a[2]*b[1],
+ a[2]*b[0]-a[0]*b[2],
+ a[0]*b[1]-a[1]*b[0]
+];
+const vxFmt=n=>Number(n.toFixed(4)).toString();
+const vxVec=v=>"("+v.map(vxFmt).join(", ")+")";
+
+function calculateVector(){
+ const result=vxElement("vectorResults");
+ try{
+  const A=[vxNum("aX"),vxNum("aY"),vxNum("aZ")];
+  const B=[vxNum("bX"),vxNum("bY"),vxNum("bZ")];
+  const mA=vxMag(A),mB=vxMag(B),dot=vxDot(A,B);
+  const cross=vxCross(A,B);
+  const angle=(mA===0||mB===0)?"Undefined for zero vector":
+   vxFmt(Math.acos(Math.max(-1,Math.min(1,dot/(mA*mB))))*180/Math.PI)+"°";
+  const unitA=mA===0?"Undefined":vxVec(A.map(n=>n/mA));
+  const unitB=mB===0?"Undefined":vxVec(B.map(n=>n/mB));
+
+  result.innerHTML=
+   "<strong>Results</strong><br>"+
+   "|A| = "+vxFmt(mA)+"<br>"+
+   "|B| = "+vxFmt(mB)+"<br>"+
+   "A + B = "+vxVec(A.map((n,i)=>n+B[i]))+"<br>"+
+   "A − B = "+vxVec(A.map((n,i)=>n-B[i]))+"<br>"+
+   "A · B = "+vxFmt(dot)+"<br>"+
+   "A × B = "+vxVec(cross)+"<br>"+
+   "Angle = "+angle+"<br>"+
+   "Unit A = "+unitA+"<br>"+
+   "Unit B = "+unitB;
+  drawVectors(A,B);
+ }catch(error){
+  result.textContent=error.message;
+ }
+}
+
+vxElement("calculateVectors").addEventListener("click",calculateVector);
+vxElement("resetVectors").addEventListener("click",()=>{
+ const values={aX:2,aY:3,aZ:4,bX:1,bY:2,bZ:3};
+ Object.entries(values).forEach(([id,value])=>vxElement(id).value=value);
+ calculateVector();
+});
+
+/* CANVAS GRAPH */
+function drawVectors(A,B){
+ const canvas=vxElement("vxGraph");
+ const box=canvas.getBoundingClientRect();
+ if(!box.width||!box.height)return;
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=box.width*ratio;
+ canvas.height=box.height*ratio;
+ const ctx=canvas.getContext("2d");
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ const w=box.width,h=box.height,cx=w/2,cy=h/2;
+ ctx.clearRect(0,0,w,h);
+
+ const max=Math.max(1,Math.abs(A[0]),Math.abs(A[1]),Math.abs(B[0]),Math.abs(B[1]));
+ const scale=Math.min(w*.37/max,h*.37/max);
+
+ ctx.strokeStyle="#9da3b8";
+ ctx.lineWidth=1;
+ ctx.beginPath();
+ ctx.moveTo(0,cy);ctx.lineTo(w,cy);
+ ctx.moveTo(cx,0);ctx.lineTo(cx,h);
+ ctx.stroke();
+
+ function arrow(v,color,label){
+  const x=cx+v[0]*scale,y=cy-v[1]*scale;
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();
+  if(Math.hypot(x-cx,y-cy)>1){
+   const angle=Math.atan2(y-cy,x-cx);
+   ctx.beginPath();
+   ctx.moveTo(x,y);
+   ctx.lineTo(x-11*Math.cos(angle-.45),y-11*Math.sin(angle-.45));
+   ctx.lineTo(x-11*Math.cos(angle+.45),y-11*Math.sin(angle+.45));
+   ctx.closePath();ctx.fill();
+  }
+  ctx.font="bold 13px Arial";ctx.fillText(label,x+7,y-8);
+ }
+ arrow(A,"#6558e8","A");
+ arrow(B,"#12a994","B");
+ ctx.fillStyle="#9298ad";ctx.font="12px Arial";
+ ctx.fillText("O",cx+5,cy+15);
+}
+window.addEventListener("resize",calculateVector);
+
+/* COORDINATE CONVERTER */
+function convertCoordinates(){
+ const output=vxElement("coordinateResults");
+ try{
+  const x=vxNum("coordX"),y=vxNum("coordY"),z=vxNum("coordZ");
+  const rho=Math.hypot(x,y);
+  const r=Math.hypot(rho,z);
+  const theta=Math.atan2(rho,z)*180/Math.PI;
+  let phi=Math.atan2(y,x)*180/Math.PI;
+  if(phi<0)phi+=360;
+  const azimuth=(rho===0)?"Undefined on z-axis":vxFmt(phi)+"°";
+  const polar=(r===0)?"Undefined at origin":vxFmt(theta)+"°";
+
+  output.innerHTML=
+   "<strong>Cartesian</strong><br>(x, y, z) = ("+vxFmt(x)+", "+vxFmt(y)+", "+vxFmt(z)+")<br><br>"+
+   "<strong>Cylindrical (ρ, φ, z)</strong><br>"+
+   "ρ = "+vxFmt(rho)+"<br>φ = "+azimuth+"<br>z = "+vxFmt(z)+"<br><br>"+
+   "<strong>Spherical (r, θ, φ)</strong><br>"+
+   "r = "+vxFmt(r)+"<br>θ = "+polar+"<br>φ = "+azimuth;
+ }catch(error){
+  output.textContent=error.message;
+ }
+}
+vxElement("convertCoordinates").addEventListener("click",convertCoordinates);
+
+/* INITIAL OUTPUT */
+calculateVector();
+convertCoordinates();
+</script>
+</body>
+</html>

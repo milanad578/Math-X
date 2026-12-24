@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MathX | Mathematics Beyond Limits</title>
+
+  <meta name="description" content="MathX is an interactive engineering mathematics learning platform with calculus, matrices, vector fields, integration and differential equations.">
+
+
+  <!-- Existing JavaScript -->
+  <script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+
+    <a href="index.html" class="logo">
+      Math<span>X</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="calculus.html">Calculus</a>
+      <a href="matrices.html">Matrices</a>
+      <a href="vectors.html">Vector Fields</a>
+      <a href="integral-de.html">Integration & DE</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle"
+      aria-label="Toggle light and dark theme">
+      ☼
+    </button>
+
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero section-container">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          ENGINEERING MATHEMATICS, REIMAGINED
+        </div>
+
+        <h1>
+          Think beyond<br>
+          the <span class="gradient-text">equation.</span>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to MathX — an interactive space where mathematical
+          concepts become visual, calculations become intuitive,
+          and engineering mathematics comes alive.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#modules" class="button button-primary">
+            Explore Modules <span></span>
+          </a>
+
+          <a href="#about" class="button button-secondary">
+            Discover MathX
+          </a>
+
+        </div>
+
+        <div class="hero-note">
+          <span>✦</span>
+          Learn. Calculate. Visualize. Understand.
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="math-orb">
+          <div class="orb-grid"></div>
+          <div class="orb-symbol">∑</div>
+          <div class="orb-subtitle">
+            MATHEMATICS × TECHNOLOGY
+          </div>
+        </div>
+
+        <div class="floating-card card-top">
+          <span class="mini-icon">∫</span>
+          <div>
+            <strong>Calculus</strong>
+            <small>Explore change</small>
+          </div>
+        </div>
+
+        <div class="floating-card card-bottom">
+          <span class="mini-icon">A⁻¹</span>
+          <div>
+            <strong>Linear Algebra</strong>
+            <small>Transform ideas</small>
+          </div>
+        </div>
+
+        <div class="floating-equation equation-one">∇ · F</div>
+        <div class="floating-equation equation-two">dy / dx</div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="stats-strip section-container">
+
+      <div class="stat">
+        <strong>04</strong>
+        <span>Learning modules</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat">
+        <strong>∞</strong>
+        <span>Ways to explore</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat">
+        <strong>01</strong>
+        <span>Interactive learning space</span>
+      </div>
+
+    </section>
+
+
+    <!-- MODULES SECTION -->
+    <section class="modules-section section-container" id="modules">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="section-label">THE LEARNING LAB</span>
+
+          <h2>
+            Explore your <span class="gradient-text">universe.</span>
+          </h2>
+        </div>
+
+        <p>
+          Four mathematical domains. One interactive experience.
+          Choose a module to begin.
+        </p>
+
+      </div>
+
+
+      <div class="module-grid">
+
+        <!-- CALCULUS -->
+        <article class="module-card">
+
+          <div class="module-top">
+            <span class="module-number">01 / CALCULUS</span>
+            <span class="module-icon">∫</span>
+          </div>
+
+          <h3>Calculus Lab</h3>
+
+          <p>
+            Understand derivatives, stationary points and the
+            behaviour of functions through calculations and graphs.
+          </p>
+
+          <div class="module-tags">
+            <span>Derivatives</span>
+            <span>Functions</span>
+          </div>
+
+          <a href="calculus.html" class="module-link">
+            Enter the lab <span></span>
+          </a>
+
+        </article>
+
+
+        <!-- MATRICES -->
+        <article class="module-card">
+
+          <div class="module-top">
+            <span class="module-number">02 / MATRICES</span>
+            <span class="module-icon">▦</span>
+          </div>
+
+          <h3>Matrix Studio</h3>
+
+          <p>
+            Calculate determinants, matrix inverses and matrix
+            products with an interactive calculation studio.
+          </p>
+
+          <div class="module-tags">
+            <span>Determinants</span>
+            <span>Inverse</span>
+          </div>
+
+          <a href="matrices.html" class="module-link">
+            Enter the studio <span></span>
+          </a>
+
+        </article>
+
+
+        <!-- VECTOR FIELDS -->
+        <article class="module-card">
+
+          <div class="module-top">
+            <span class="module-number">03 / VECTOR FIELDS</span>
+            <span class="module-icon">⤢</span>
+          </div>
+
+          <h3>Vector Field Lab</h3>
+
+          <p>
+            Explore vector fields, divergence, curl and potential
+            functions using mathematical visualizations.
+          </p>
+
+          <div class="module-tags">
+            <span>Divergence</span>
+            <span>Curl</span>
+          </div>
+
+          <a href="vectors.html" class="module-link">
+            Explore vectors <span></span>
+          </a>
+
+        </article>
+
+
+        <!-- INTEGRATION AND DE -->
+        <article class="module-card">
+
+          <div class="module-top">
+            <span class="module-number">04 / INTEGRATION</span>
+            <span class="module-icon">∮</span>
+          </div>
+
+          <h3>Integration & DE</h3>
+
+          <p>
+            Evaluate definite integrals and explore solutions to
+            first-order differential equations.
+          </p>
+
+          <div class="module-tags">
+            <span>Integration</span>
+            <span>ODEs</span>
+          </div>
+
+          <a href="integral-de.html" class="module-link">
+            Start exploring <span></span>
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section section-container">
+
+      <div class="about-visual">
+
+        <div class="formula-window">
+
+          <div class="window-header">
+            <span></span>
+            <span></span>
+            <span></span>
+            <small>MATHX / CORE</small>
+          </div>
+
+          <div class="formula-content">
+
+            <span class="formula-label">
+              THE LANGUAGE OF CHANGE
+            </span>
+
+            <div class="formula-main">
+              f'(x) = <span>dy/dx</span>
+            </div>
+
+            <div class="formula-line"></div>
+
+            <div class="formula-row">
+              <span>Linear Algebra</span>
+              <strong>AX = B</strong>
+            </div>
+
+            <div class="formula-row">
+              <span>Vector Calculus</span>
+              <strong>∇ × F</strong>
+            </div>
+
+            <div class="formula-row">
+              <span>Integration</span>
+              <strong>∫ f(x) dx</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="about-content">
+
+        <span class="section-label">WHY MATHX?</span>
+
+        <h2>
+          From abstract theory to
+          <span class="gradient-text">real understanding.</span>
+        </h2>
+
+        <p>
+          Mathematics is more than formulas on a page. MathX is
+          designed to help learners experiment with equations,
+          understand results and connect mathematical theory
+          with practical engineering concepts.
+        </p>
+
+
+        <div class="feature-list">
+
+          <div class="feature-item">
+
+            <span class="feature-check">✓</span>
+
+            <div>
+              <strong>Interactive calculations</strong>
+              <p>Enter values and explore mathematical results.</p>
+            </div>
+
+          </div>
+
+
+          <div class="feature-item">
+
+            <span class="feature-check">✓</span>
+
+            <div>
+              <strong>Visual learning</strong>
+              <p>Use graphs and visual tools to understand concepts.</p>
+            </div>
+
+          </div>
+
+
+          <div class="feature-item">
+
+            <span class="feature-check">✓</span>
+
+            <div>
+              <strong>Built for engineering students</strong>
+              <p>Explore core topics in engineering mathematics.</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section section-container">
+
+      <div class="cta-panel">
+
+        <div class="cta-decoration">∑</div>
+
+        <span class="section-label">
+          YOUR NEXT DISCOVERY STARTS HERE
+        </span>
+
+        <h2>
+          Make mathematics
+          <span class="gradient-text">make sense.</span>
+        </h2>
+
+        <p>
+          Choose a module, experiment with an equation,
+          and discover what the numbers are telling you.
+        </p>
+
+        <a href="#modules" class="button button-primary">
+          Start exploring MathX
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+<footer class="footer">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+    <p>Making mathematics interactive, visual, and intuitive.</p>
+    
+</footer>
+
+</body>
+</html>

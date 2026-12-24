@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f8ff">
+<title>Integration & Differential Equations | MathX</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="calculus.html">Calculus</a>
+        <a href="matrices.html">Matrices</a>
+        <a href="vectors.html">Vectors</a>
+        <a href="integral-de.html" class="active">Integral &amp; DE</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div>
+        <span class="eyebrow">MATHX INTERACTIVE LAB / 04</span>
+
+        <h1>Decode the language of <span>change.</span></h1>
+
+        <p>
+            Explore integration and differential equations through
+            intelligent hints, interactive calculators, visual learning
+            and guided mathematical practice.
+        </p>
+
+        <a href="#smartLab" class="btn">Start Learning ↗</a>
+    </div>
+
+    <div class="hero-visual">
+        <div class="math-orb">
+            <span>∫</span>
+            <span>dy/dx</span>
+            <span>∞</span>
+        </div>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">TWO POWERFUL IDEAS</span>
+        <h2>Understand mathematical <span>change.</span></h2>
+        <p>Build your understanding of accumulation and changing quantities.</p>
+    </div>
+
+    <div class="grid">
+
+        <article class="card">
+            <div class="card-icon">∫</div>
+            <h3>Definite Integration</h3>
+            <p>Understand accumulated values and areas under curves.</p>
+            <div class="formula">∫ₐᵇ f(x) dx</div>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">dy/dx</div>
+            <h3>Differential Equations</h3>
+            <p>Understand relationships between functions and their derivatives.</p>
+            <div class="formula">dy/dx = ky</div>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">✦</div>
+            <h3>Guided Learning</h3>
+            <p>Identify methods, explore formulas and solve problems independently.</p>
+            <div class="formula">Learn → Understand → Apply</div>
+        </article>
+
+    </div>
+</section>
+
+<!-- SMART TOPIC IDENTIFICATION -->
+
+<section class="section" id="smartLab">
+    <div class="section-heading">
+        <span class="eyebrow">MATHX SMART ASSISTANT</span>
+        <h2>Understand the problem <span>first.</span></h2>
+        <p>Enter a mathematical question and discover the topic, method and relevant formulas.</p>
+    </div>
+
+    <div class="assistant-layout">
+
+        <div class="panel">
+            <span class="eyebrow">01 / PROBLEM IDENTIFICATION</span>
+            <h3>What are you trying to solve?</h3>
+
+            <textarea id="problemInput"
+                placeholder="Example: Evaluate the integral of x squared from 0 to 2..."></textarea>
+
+            <div class="keypad" id="mathKeypad">
+                <button data-insert="∫">∫</button>
+                <button data-insert="∫ₐᵇ">∫ₐᵇ</button>
+                <button data-insert="dy/dx">dy/dx</button>
+                <button data-insert="dx">dx</button>
+                <button data-insert="√">√</button>
+                <button data-insert="²">x²</button>
+                <button data-insert="³">x³</button>
+                <button data-insert="π">π</button>
+                <button data-insert="θ">θ</button>
+                <button data-insert="∞">∞</button>
+                <button data-insert="e^">e^</button>
+                <button data-insert="=">=</button>
+            </div>
+
+            <div class="button-row">
+                <button class="btn" id="identifyBtn">Identify Topic →</button>
+                <button class="btn btn-outline" id="clearProblem">Clear</button>
+            </div>
+
+            <div id="topicResult" class="assistant-result" aria-live="polite">
+                <div class="empty-state">
+                    <span>✦</span>
+                    <h3>Your learning assistant is ready!</h3>
+                    <p>Enter a question to discover the correct mathematical approach.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <span class="eyebrow">YOUR LEARNING PATH</span>
+            <h3>Four steps to understanding.</h3>
+
+            <ul class="guidance-list">
+                <li><b>01</b><span><strong>Identify</strong><br>Understand the type of problem.</span></li>
+                <li><b>02</b><span><strong>Choose</strong><br>Find the correct mathematical method.</span></li>
+                <li><b>03</b><span><strong>Understand</strong><br>Use hints and formulas.</span></li>
+                <li><b>04</b><span><strong>Practice</strong><br>Test your understanding.</span></li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>✦ MathX learning tip</strong>
+                <p>Don't rush towards the final answer. Understanding the method is the real achievement.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROGRESSIVE HINTS -->
+
+<section class="section" id="hints">
+    <div class="section-heading">
+        <span class="eyebrow">INTELLIGENT GUIDANCE</span>
+        <h2>Small hints. <span>Big discoveries.</span></h2>
+        <p>Reveal clues one at a time whenever you need help.</p>
+    </div>
+
+    <div class="panel">
+        <div class="hint-header">
+            <div>
+                <h3>Progressive Hint System</h3>
+                <p class="panel-description">Identify a topic above to receive relevant hints.</p>
+            </div>
+            <span class="hint-count" id="hintCount">0 / 4</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="hintProgress"></div>
+        </div>
+
+        <div class="hint-content" id="hintContent">
+            <p>✦ Your first clue will appear here.</p>
+        </div>
+
+        <button class="btn" id="nextHint">Reveal First Hint →</button>
+    </div>
+</section>
+
+<!-- FORMULA FINDER -->
+
+<section class="section" id="formulas">
+    <div class="section-heading">
+        <span class="eyebrow">YOUR MATHEMATICAL TOOLKIT</span>
+        <h2>Formula <span>finder.</span></h2>
+        <p>Explore useful equations and understand when to apply them.</p>
+    </div>
+
+    <div class="grid">
+
+        <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Power Rule</h3>
+            <div class="formula">∫xⁿ dx = xⁿ⁺¹/(n+1) + C</div>
+            <p>Use for powers of x, provided n ≠ −1.</p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Integration by Parts</h3>
+            <div class="formula">∫u dv = uv − ∫v du</div>
+            <p>Useful for products of functions such as x eˣ.</p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Substitution</h3>
+            <div class="formula">∫f(g(x))g'(x)dx</div>
+            <p>Use when an inner function and its derivative appear together.</p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">04</div>
+            <h3>Definite Integration</h3>
+            <div class="formula">∫ₐᵇ f(x)dx = F(b) − F(a)</div>
+            <p>Evaluate the antiderivative at the two limits.</p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">05</div>
+            <h3>Separation of Variables</h3>
+            <div class="formula">dy/g(y) = f(x)dx</div>
+            <p>Rearrange a separable differential equation before integrating.</p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">06</div>
+            <h3>Linear Differential Equation</h3>
+            <div class="formula">dy/dx + Py = Q</div>
+            <p>Use the integrating factor method, IF = e<sup>∫P dx</sup>.</p>
+        </article>
+
+    </div>
+</section>
+
+<!-- INTEGRATION CALCULATOR -->
+
+<section class="section" id="integralLab">
+    <div class="section-heading">
+        <span class="eyebrow">LAB 01 / INTEGRATION</span>
+        <h2>Calculate the <span>integral.</span></h2>
+        <p>Explore definite integration with a polynomial function and understand each calculation step.</p>
+    </div>
+
+    <div class="lab-grid">
+
+        <div class="panel">
+            <span class="eyebrow">FUNCTION BUILDER</span>
+            <h3>Set your function</h3>
+            <p class="panel-description">f(x) = ax² + bx + c</p>
+
+            <div class="field">
+                <label for="integralA">Coefficient a</label>
+                <input type="number" id="integralA" value="1" step="any">
+            </div>
+
+            <div class="field">
+                <label for="integralB">Coefficient b</label>
+                <input type="number" id="integralB" value="2" step="any">
+            </div>
+
+            <div class="field">
+                <label for="integralC">Coefficient c</label>
+                <input type="number" id="integralC" value="1" step="any">
+            </div>
+
+            <div class="field">
+                <label for="lowerLimit">Lower limit (a)</label>
+                <input type="number" id="lowerLimit" value="0" step="any">
+            </div>
+
+            <div class="field">
+                <label for="upperLimit">Upper limit (b)</label>
+                <input type="number" id="upperLimit" value="2" step="any">
+            </div>
+
+            <button class="btn" id="calculateIntegral">Evaluate Integral →</button>
+        </div>
+
+        <div class="panel">
+            <span class="eyebrow">ANALYSIS OUTPUT</span>
+            <h3>Your solution</h3>
+
+            <div class="result-box" id="integralResult" aria-live="polite">
+                <div class="result-value">∫ f(x) dx</div>
+                <p class="result-detail">Enter your parameters to begin.</p>
+            </div>
+
+            <div class="visual-box">
+                <strong>Function visualisation</strong>
+                <canvas id="integralCanvas" aria-label="Graph of the polynomial function"></canvas>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DIFFERENTIAL EQUATION CALCULATOR -->
+
+<section class="section" id="differentialLab">
+    <div class="section-heading">
+        <span class="eyebrow">LAB 02 / DIFFERENTIAL EQUATIONS</span>
+        <h2>Understand the <span>changing values.</span></h2>
+        <p>Explore exponential growth and decay through a first-order differential equation.</p>
+    </div>
+
+    <div class="lab-grid">
+
+        <div class="panel">
+            <span class="eyebrow">EQUATION BUILDER</span>
+            <h3>Set your parameters</h3>
+            <p class="panel-description">dy/dt = ky</p>
+
+            <div class="field">
+                <label for="initialY">Initial value (y₀)</label>
+                <input type="number" id="initialY" value="10" step="any">
+            </div>
+
+            <div class="field">
+                <label for="growthK">Growth constant (k)</label>
+                <input type="number" id="growthK" value="0.2" step="any">
+            </div>
+
+            <div class="field">
+                <label for="timeT">Time (t)</label>
+                <input type="number" id="timeT" value="5" min="0" step="any">
+            </div>
+
+            <button class="btn" id="solveDE">Solve Equation →</button>
+        </div>
+
+        <div class="panel">
+            <span class="eyebrow">SOLUTION OUTPUT</span>
+            <h3>Predicted value</h3>
+
+            <div class="result-box" id="deResult" aria-live="polite">
+                <div class="result-value">y(t) = y₀eᵏᵗ</div>
+                <p class="result-detail">Enter your values to calculate the solution.</p>
+            </div>
+
+            <div class="visual-box">
+                <strong>Growth / decay visualisation</strong>
+                <canvas id="deCanvas" aria-label="Exponential growth or decay graph"></canvas>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRACTICE ARENA -->
+
+<section class="section" id="practice">
+    <div class="section-heading">
+        <span class="eyebrow">MATHX PRACTICE ARENA</span>
+        <h2>Challenge your <span>understanding.</span></h2>
+        <p>Practise integration and differential equations with interactive multiple-choice questions.</p>
+    </div>
+
+    <div class="practice-layout">
+
+        <div class="panel">
+            <span class="eyebrow">YOUR NEXT CHALLENGE</span>
+            <h3 id="questionCategory">Integration Practice</h3>
+
+            <select id="practiceLevel" class="practice-level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+
+            <div class="question" id="questionText">
+                What is the integral of x²?
+            </div>
+
+            <div class="answers" id="answerOptions"></div>
+
+            <div class="feedback" id="practiceFeedback" aria-live="polite"></div>
+
+            <button class="btn" id="nextQuestion" style="margin-top:20px">
+                Next Question →
+            </button>
+        </div>
+
+        <div class="panel score-card">
+            <span class="eyebrow">YOUR PROGRESS</span>
+            <div class="score-number" id="scoreNumber">0</div>
+            <h3>Correct answers</h3>
+            <p id="attemptNumber">0 questions attempted</p>
+
+            <div class="progress-track">
+                <div id="scoreProgress"></div>
+            </div>
+
+            <button class="btn btn-outline" id="resetScore">Reset Score</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- SAMPLE QUESTIONS -->
+
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">LEARN BY EXAMPLE</span>
+        <h2>Try these <span>sample problems.</span></h2>
+        <p>Choose an example to load it into the learning assistant.</p>
+    </div>
+
+    <div class="grid">
+
+        <article class="card">
+            <div class="card-icon">∫</div>
+            <h3>Power Rule</h3>
+            <p>Identify the method for integrating x³.</p>
+            <div class="formula">∫x³ dx</div>
+            <button class="btn sample-btn" data-problem="Find the integral of x^3">Try this →</button>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">∫</div>
+            <h3>Integration by Parts</h3>
+            <p>Identify a suitable method for a product of functions.</p>
+            <div class="formula">∫x eˣ dx</div>
+            <button class="btn sample-btn" data-problem="Evaluate the integral of x e^x using integration by parts">Try this →</button>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">dy/dx</div>
+            <h3>Separable DE</h3>
+            <p>Recognise a first-order separable equation.</p>
+            <div class="formula">dy/dx = xy</div>
+            <button class="btn sample-btn" data-problem="Solve dy/dx = xy using separation of variables">Try this →</button>
+        </article>
+
+    </div>
+</section>
+<!-- REAL-WORLD APPLICATION: INTEGRATION AND DIFFERENTIAL EQUATIONS -->
+
+<section class="real-world-section" id="real-world-integral-de">
+
+    <div class="application-label">
+    
+    </div>
+
+    <div class="application-heading">
+        <span class="application-number"></span>
+
+        <h2>
+            Mathematics That
+            <span>Powers the World.</span>
+        </h2>
+
+        <p>
+            From generating electricity to understanding electrical
+            circuits, integration and differential equations help
+            engineers solve important real-world problems.
+        </p>
+    </div>
+
+    <div class="application-dual-grid">
+
+        <!-- INTEGRATION -->
+
+        <div class="application-subcard">
+
+            <span class="subcard-number"><h3> INTEGRATION   ∫</h3></span>
+
+            <div class="subcard-symbol"></div>
+
+            <h3>Hydroelectric Power</h3>
+
+            <p>
+                Integration helps calculate the total volume of
+                water flowing through a dam over a period of time.
+                Engineers can also use it to estimate the total
+                energy generated by a hydroelectric system.
+            </p>
+
+            <details class="application-details">
+                <summary>Explore Application</summary>
+
+                <div class="application-detail-content">
+                    <strong>Engineering Connection:</strong>
+                    <ul>
+                        <li>Calculating accumulated water flow.</li>
+                        <li>Estimating total energy generation.</li>
+                        <li>Analysing water discharge over time.</li>
+                    </ul>
+                </div>
+            </details>
+<img src="integration-hydroelectric-power.png"
+     alt="Hydroelectric Power"
+     class="reality-image">
+        </div>
+
+        <!-- DIFFERENTIAL EQUATIONS -->
+
+        <div class="application-subcard">
+
+            <span class="subcard-number"><h3> DIFFERENTIAL EQUATIONS   dy/dt</h3></span>
+
+            <div class="subcard-symbol"></div>
+
+            <h3>Electrical Circuits</h3>
+
+            <p>
+                Differential equations help engineers understand
+                how current and voltage change over time in
+                electrical circuits, especially during capacitor
+                charging and discharging.
+            </p>
+
+            <details class="application-details">
+                <summary>Explore Application</summary>
+
+                <div class="application-detail-content">
+                    <strong>Engineering Connection:</strong>
+                    <ul>
+                        <li>Studying capacitor charging.</li>
+                        <li>Analysing capacitor discharging.</li>
+                        <li>Understanding changing current and voltage.</li>
+                        <li>Modelling electrical circuit behaviour.</li>
+                    </ul>
+                </div>
+            </details>
+<img src="differential-equations-electrical-circuits.png"
+     alt="Electrical Circuits"
+     class="reality-image">
+        </div>
+
+    </div>
+
+    <div class="application-bottom">
+        <span>MATHEMATICS BEHIND ENERGY</span>
+        
+    </div>
+
+</section>
+<!-- FINAL CTA -->
+
+<section class="section">
+    <div class="panel" style="text-align:center;padding:55px 20px">
+        <span class="eyebrow">KEEP EXPLORING</span>
+        <h2 style="font-size:35px;margin:12px 0">Mathematics is a journey.</h2>
+        <p class="panel-description">Every problem you understand takes you one step further.</p>
+        <a href="index.html" class="btn">Back to MathX Home ↗</a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+    <p>Making mathematics interactive, visual, and intuitive.</p>
+    
+</footer>
+
+
+<script>
+/* =================================
+   MATHX 2.0 JAVASCRIPT
+================================= */
+
+// NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("show"));
+});
+
+// THEME
+
+const themeToggle = document.getElementById("themeToggle");
+
+if (localStorage.getItem("mathx-theme") === "light") {
+    document.body.classList.add("light-theme");
+    themeToggle.textContent = "☾";
+} else {
+    themeToggle.textContent = "☼";
+}
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+
+    const light = document.body.classList.contains("light-theme");
+
+    themeToggle.textContent = light ? "☾" : "☼";
+    localStorage.setItem("mathx-theme", light ? "light" : "dark");
+
+    drawIntegralGraph();
+    drawDEGraph();
+});
+
+// HELPERS
+
+const $ = id => document.getElementById(id);
+
+function getNumber(id) {
+    const value = $(id).value.trim();
+    if (value === "") return NaN;
+    return Number(value);
+}
+
+function formatNumber(value) {
+    if (!Number.isFinite(value)) return "Undefined";
+    if (Math.abs(value) < 1e-10) return "0";
+    return Number(value.toPrecision(8)).toString();
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// MATHEMATICAL KEYPAD
+
+const problemInput = $("problemInput");
+
+$("mathKeypad").querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+        const start = problemInput.selectionStart;
+        const end = problemInput.selectionEnd;
+        const value = button.dataset.insert;
+
+        problemInput.setRangeText(value, start, end, "end");
+        problemInput.focus();
+    });
+});
+
+$("clearProblem").addEventListener("click", () => {
+    problemInput.value = "";
+    problemInput.focus();
+
+    $("topicResult").innerHTML =
+        '<div class="empty-state"><span>✦</span><h3>Ready for another question?</h3><p>Enter a new problem to identify its topic.</p></div>';
+
+    activeTopic = null;
+    hintIndex = 0;
+    updateHints();
+});
+
+// TOPIC IDENTIFICATION
+
+const topicData = {
+    power: {
+        name: "Power Rule of Integration",
+        category: "Integration",
+        method: "Power Rule",
+        explanation: "The question contains a power of x. Increasing the exponent by one and dividing by the new exponent is the appropriate approach.",
+        formula: "∫xⁿ dx = xⁿ⁺¹/(n+1) + C",
+        hints: [
+            "Look at the exponent of x in the integrand.",
+            "Increase the exponent by one.",
+            "Divide by the new exponent.",
+            "Remember to include the constant of integration C."
+        ]
+    },
+
+    parts: {
+        name: "Integration by Parts",
+        category: "Integration",
+        method: "Integration by Parts",
+        explanation: "The expression contains a product of functions. Integration by parts may be appropriate when one factor becomes simpler after differentiation.",
+        formula: "∫u dv = uv − ∫v du",
+        hints: [
+            "Notice the product of two different functions.",
+            "Consider which function becomes simpler when differentiated.",
+            "Choose u and dv, then calculate du and v.",
+            "Substitute into the integration by parts formula."
+        ]
+    },
+
+    substitution: {
+        name: "Integration by Substitution",
+        category: "Integration",
+        method: "Substitution",
+        explanation: "Look for an inner function and its derivative. A substitution can simplify the expression.",
+        formula: "Let u = g(x), then du = g'(x) dx",
+        hints: [
+            "Look for a function inside another function.",
+            "Check whether its derivative also appears.",
+            "Let the inner function equal u.",
+            "Rewrite the integral using u and du."
+        ]
+    },
+
+    definite: {
+        name: "Definite Integration",
+        category: "Integration",
+        method: "Antiderivative and limits",
+        explanation: "The problem specifies lower and upper integration limits. Find an antiderivative and evaluate it at both limits.",
+        formula: "∫ₐᵇ f(x) dx = F(b) − F(a)",
+        hints: [
+            "Identify the lower and upper limits.",
+            "Find an antiderivative F(x).",
+            "Substitute the upper limit first.",
+            "Subtract the value at the lower limit."
+        ]
+    },
+
+    exponential: {
+        name: "Exponential Differential Equation",
+        category: "Differential Equations",
+        method: "Separation of Variables",
+        explanation: "The equation describes a quantity whose rate of change is proportional to the quantity itself.",
+        formula: "dy/dt = ky  ⇒  y = Ceᵏᵗ",
+        hints: [
+            "Notice that y appears on the right-hand side.",
+            "Separate the y and t terms.",
+            "Integrate both sides.",
+            "Use the initial condition to determine the constant."
+        ]
+    },
+
+    separable: {
+        name: "Separable Differential Equation",
+        category: "Differential Equations",
+        method: "Separation of Variables",
+        explanation: "The variables can be separated so that all y terms are on one side and all x terms are on the other.",
+        formula: "dy/g(y) = f(x) dx",
+        hints: [
+            "Identify the terms involving x and y.",
+            "Move all y terms alongside dy.",
+            "Move all x terms alongside dx.",
+            "Integrate both sides and include the integration constant."
+        ]
+    },
+
+    linear: {
+        name: "First-Order Linear Differential Equation",
+        category: "Differential Equations",
+        method: "Integrating Factor",
+        explanation: "The equation may be written in the standard linear form dy/dx + P(x)y = Q(x).",
+        formula: "IF = e^(∫P(x)dx)",
+        hints: [
+            "Rewrite the equation in standard linear form.",
+            "Identify P(x) and Q(x).",
+            "Calculate the integrating factor.",
+            "Multiply the equation by the integrating factor and integrate."
+        ]
+    }
+};
+
+let activeTopic = null;
+let hintIndex = 0;
+
+function identifyTopic(question) {
+
+    const q = question.toLowerCase().replace(/\s+/g, " ").trim();
+
+    if (!q) return null;
+
+    // Differential equations first
+    if (/dy\/dx|dy\/dt|differential equation|growth|decay/.test(q)) {
+
+        if (/dy\/dx\s*=\s*[^,;]*y|dy\/dt\s*=\s*[^,;]*y/.test(q) ||
+            /exponential|growth|decay/.test(q)) {
+            return "exponential";
+        }
+
+        if (/linear|integrating factor/.test(q) ||
+            /dy\/dx\s*[+-].*y/.test(q)) {
+            return "linear";
+        }
+
+        return "separable";
+    }
+
+    if (/by parts|x\s*e\^|integration by parts/.test(q)) {
+        return "parts";
+    }
+
+    if (/substitution|u-substitution/.test(q)) {
+        return "substitution";
+    }
+
+    if (/definite|from\s+[-\d.]+\s+to\s+[-\d.]+|lower limit|upper limit/.test(q) ||
+        /∫/.test(q) && /dx/.test(q)) {
+        return "definite";
+    }
+
+    if (/integral|integrate|∫/.test(q)) {
+        return "power";
+    }
+
+    return null;
+}
+
+$("identifyBtn").addEventListener("click", () => {
+
+    const question = problemInput.value.trim();
+    const topic = identifyTopic(question);
+
+    if (!question) {
+        $("topicResult").innerHTML =
+            "<strong>Please enter a mathematical problem first.</strong>";
+        return;
+    }
+
+    if (!topic) {
+        activeTopic = null;
+        $("topicResult").innerHTML =
+            "<strong>Topic not recognised yet.</strong><p class='result-detail'>Try including words such as integral, by parts, substitution, dy/dx, linear differential equation or definite integral.</p>";
+        hintIndex = 0;
+        updateHints();
+        return;
+    }
+
+    activeTopic = topicData[topic];
+    hintIndex = 0;
+
+    $("topicResult").innerHTML = `
+        <span class="eyebrow">TOPIC IDENTIFIED</span>
+        <h3>${escapeHTML(activeTopic.name)}</h3>
+        <span class="detected-label">${escapeHTML(activeTopic.category)}</span>
+        <p class="result-detail">${escapeHTML(activeTopic.explanation)}</p>
+        <div class="formula">${escapeHTML(activeTopic.formula)}</div>
+        <p class="muted">Suggested method: ${escapeHTML(activeTopic.method)}</p>
+        <a href="#hints" class="btn" style="margin-top:15px">Explore hints ↓</a>
+    `;
+
+    updateHints();
+});
+
+// PROGRESSIVE HINTS
+
+function updateHints() {
+
+    if (!activeTopic) {
+        $("hintCount").textContent = "0 / 4";
+        $("hintProgress").style.width = "0%";
+        $("hintContent").innerHTML =
+            "<p>Identify a topic above to unlock personalised hints.</p>";
+        $("nextHint").textContent = "Reveal First Hint →";
+        return;
+    }
+
+    const total = activeTopic.hints.length;
+
+    $("hintCount").textContent = `${hintIndex} / ${total}`;
+    $("hintProgress").style.width = `${hintIndex / total * 100}%`;
+
+    if (hintIndex === 0) {
+        $("hintContent").innerHTML =
+            `<strong>✦ Ready to think?</strong><p>Reveal your first hint when you're ready.</p>`;
+    } else {
+        $("hintContent").innerHTML =
+            `<strong>HINT ${hintIndex}</strong><p>${escapeHTML(activeTopic.hints[hintIndex - 1])}</p>`;
+    }
+
+    $("nextHint").textContent =
+        hintIndex >= total ? "All hints revealed ✓" :
+        hintIndex === 0 ? "Reveal First Hint →" : "Reveal Next Hint →";
+
+    $("nextHint").disabled = hintIndex >= total;
+}
+
+$("nextHint").addEventListener("click", () => {
+
+    if (!activeTopic || hintIndex >= activeTopic.hints.length) return;
+
+    hintIndex++;
+    updateHints();
+});
+
+// SAMPLE PROBLEMS
+
+document.querySelectorAll(".sample-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        problemInput.value = button.dataset.problem;
+
+        $("identifyBtn").click();
+
+        $("smartLab").scrollIntoView({ behavior: "smooth" });
+    });
+});
+
+// DEFINITE INTEGRATION CALCULATOR
+
+function polynomialAntiderivative(x, a, b, c) {
+    return (a * x ** 3 / 3) + (b * x ** 2 / 2) + c * x;
+}
+
+function drawIntegralGraph() {
+
+    const canvas = $("integralCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.clientWidth;
+    const height = 230;
+
+    if (!width) return;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.scale(ratio, ratio);
+    ctx.clearRect(0, 0, width, height);
+
+    const a = getNumber("integralA");
+    const b = getNumber("integralB");
+    const c = getNumber("integralC");
+    const lower = getNumber("lowerLimit");
+    const upper = getNumber("upperLimit");
+
+    if (![a,b,c,lower,upper].every(Number.isFinite) || lower === upper) return;
+
+    const left = Math.min(lower, upper) - 1;
+    const right = Math.max(lower, upper) + 1;
+
+    const points = [];
+
+    for (let i = 0; i <= 120; i++) {
+        const x = left + (right-left)*i/120;
+        points.push({x, y: a*x*x+b*x+c});
+    }
+
+    const maxY = Math.max(1,...points.map(p => Math.abs(p.y)));
+    const scaleY = 75 / maxY;
+    const centerX = width/2;
+    const centerY = height/2;
+
+    const mapX = x => 20 + (x-left)/(right-left)*(width-40);
+    const mapY = y => centerY - y*scaleY;
+
+    const styles = getComputedStyle(document.body);
+    const primary = styles.getPropertyValue("--primary").trim();
+    const muted = styles.getPropertyValue("--muted").trim();
+
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(0,centerY);
+    ctx.lineTo(width,centerY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(centerX,0);
+    ctx.lineTo(centerX,height);
+    ctx.stroke();
+
+    // Shaded integration interval
+    ctx.fillStyle = "rgba(57,120,233,.14)";
+    ctx.beginPath();
+    ctx.moveTo(mapX(lower),centerY);
+
+    for (let i=0; i<=100; i++) {
+        const x=lower+(upper-lower)*i/100;
+        ctx.lineTo(mapX(x),mapY(a*x*x+b*x+c));
+    }
+
+    ctx.lineTo(mapX(upper),centerY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Function curve
+    ctx.strokeStyle = primary;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    points.forEach((p,i) => {
+        if(i===0) ctx.moveTo(mapX(p.x),mapY(p.y));
+        else ctx.lineTo(mapX(p.x),mapY(p.y));
+    });
+
+    ctx.stroke();
+
+    ctx.fillStyle = primary;
+    ctx.font = "11px Arial";
+    ctx.fillText("x",width-15,centerY-7);
+    ctx.fillText("f(x)",8,15);
+}
+
+$("calculateIntegral").addEventListener("click", () => {
+
+    const a = getNumber("integralA");
+    const b = getNumber("integralB");
+    const c = getNumber("integralC");
+    const lower = getNumber("lowerLimit");
+    const upper = getNumber("upperLimit");
+
+    if (![a,b,c,lower,upper].every(Number.isFinite)) {
+        $("integralResult").innerHTML =
+            "<div class='result-value'>Invalid input</div><p class='result-detail'>Please enter valid numerical values in all fields.</p>";
+        return;
+    }
+
+    const upperValue = polynomialAntiderivative(upper,a,b,c);
+    const lowerValue = polynomialAntiderivative(lower,a,b,c);
+    const answer = upperValue-lowerValue;
+
+    const antiderivative =
+        `F(x) = ${formatNumber(a/3)}x³ + ${formatNumber(b/2)}x² + ${formatNumber(c)}x`;
+
+    $("integralResult").innerHTML = `
+        <span class="eyebrow">CALCULATION COMPLETE</span>
+        <div class="result-value">${formatNumber(answer)}</div>
+        <p class="result-detail">
+            Function: ${formatNumber(a)}x² + ${formatNumber(b)}x + ${formatNumber(c)}
+
+            Antiderivative:
+            ${antiderivative} + C
+
+            F(${formatNumber(upper)}) = ${formatNumber(upperValue)}
+
+            F(${formatNumber(lower)}) = ${formatNumber(lowerValue)}
+
+            Final calculation:
+            ${formatNumber(upperValue)} − (${formatNumber(lowerValue)}) = ${formatNumber(answer)}
+        </p>
+    `;
+
+    drawIntegralGraph();
+});
+
+["integralA","integralB","integralC","lowerLimit","upperLimit"].forEach(id => {
+    $(id).addEventListener("input", drawIntegralGraph);
+});
+
+// EXPONENTIAL DIFFERENTIAL EQUATION
+
+function drawDEGraph() {
+
+    const canvas = $("deCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.clientWidth;
+    const height = 230;
+
+    if (!width) return;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.scale(ratio,ratio);
+    ctx.clearRect(0,0,width,height);
+
+    const y0 = getNumber("initialY");
+    const k = getNumber("growthK");
+    const t = getNumber("timeT");
+
+    if (![y0,k,t].every(Number.isFinite) || t < 0) return;
+
+    const styles = getComputedStyle(document.body);
+    const primary = styles.getPropertyValue("--primary").trim();
+    const muted = styles.getPropertyValue("--muted").trim();
+
+    const points = [];
+
+    for(let i=0;i<=100;i++) {
+        const x = t === 0 ? 0 : t*i/100;
+        const y = y0*Math.exp(k*x);
+
+        if(!Number.isFinite(y)) return;
+
+        points.push({x,y});
+    }
+
+    const minY = Math.min(0,...points.map(p=>p.y));
+    const maxY = Math.max(1,...points.map(p=>p.y));
+    const rangeY = Math.max(1,maxY-minY);
+
+    const mapX = x => 15+(t===0?0:x/t)*(width-30);
+    const mapY = y => height-20-(y-minY)/rangeY*(height-40);
+
+    ctx.strokeStyle=muted;
+    ctx.lineWidth=1;
+
+    ctx.beginPath();
+    ctx.moveTo(10,height-20);
+    ctx.lineTo(width-10,height-20);
+    ctx.stroke();
+
+    ctx.strokeStyle=primary;
+    ctx.lineWidth=3;
+    ctx.beginPath();
+
+    points.forEach((p,i)=>{
+        if(i===0) ctx.moveTo(mapX(p.x),mapY(p.y));
+        else ctx.lineTo(mapX(p.x),mapY(p.y));
+    });
+
+    ctx.stroke();
+
+    ctx.fillStyle=primary;
+    ctx.font="11px Arial";
+    ctx.fillText("y(t)",8,15);
+    ctx.fillText("Time",width-40,height-5);
+}
+
+$("solveDE").addEventListener("click", () => {
+
+    const y0 = getNumber("initialY");
+    const k = getNumber("growthK");
+    const t = getNumber("timeT");
+
+    if (![y0,k,t].every(Number.isFinite) || t < 0) {
+        $("deResult").innerHTML =
+            "<div class='result-value'>Invalid input</div><p class='result-detail'>Enter valid numbers. Time must be zero or positive.</p>";
+        return;
+    }
+
+    const answer = y0*Math.exp(k*t);
+
+    if (!Number.isFinite(answer)) {
+        $("deResult").innerHTML =
+            "<div class='result-value'>Value too large</div><p class='result-detail'>Please choose smaller parameters.</p>";
+        return;
+    }
+
+    const type = k>0 ? "Exponential growth" :
+                 k<0 ? "Exponential decay" : "Constant function";
+
+    $("deResult").innerHTML = `
+        <span class="eyebrow">SOLUTION COMPLETE</span>
+        <div class="result-value">y(${formatNumber(t)}) = ${formatNumber(answer)}</div>
+        <p class="result-detail">
+            Differential equation: dy/dt = ky
+
+            General solution: y(t) = y₀eᵏᵗ
+
+            Initial value: ${formatNumber(y0)}
+
+            Growth constant: ${formatNumber(k)}
+
+            Time: ${formatNumber(t)}
+
+            Behaviour: ${type}
+
+            Substitution:
+            y(${formatNumber(t)}) = ${formatNumber(y0)} × e^(${formatNumber(k)} × ${formatNumber(t)})
+
+            Final value: ${formatNumber(answer)}
+        </p>
+    `;
+
+    drawDEGraph();
+});
+
+["initialY","growthK","timeT"].forEach(id => {
+    $(id).addEventListener("input",drawDEGraph);
+});
+
+// PRACTICE ARENA
+
+const questionBank = {
+
+beginner: [
+    {
+        category:"Integration",
+        question:"What is ∫x² dx?",
+        options:["x³/3 + C","2x + C","x²/2 + C","x³ + C"],
+        answer:0,
+        explanation:"Apply the power rule: increase the exponent to 3 and divide by 3."
+    },
+    {
+        category:"Integration",
+        question:"What is the integral of 5 dx?",
+        options:["5x + C","x⁵ + C","5 + C","x/5 + C"],
+        answer:0,
+        explanation:"The integral of a constant a is ax + C."
+    },
+    {
+        category:"Differential Equations",
+        question:"What is the order of dy/dx + 3y = 0?",
+        options:["First order","Second order","Third order","Fourth order"],
+        answer:0,
+        explanation:"The highest derivative is the first derivative."
+    }
+],
+
+intermediate: [
+    {
+        category:"Integration",
+        question:"Which method is commonly suitable for ∫x eˣ dx?",
+        options:["Integration by parts","Power rule only","Separation of variables","Partial fractions"],
+        answer:0,
+        explanation:"It is a product of x and eˣ, making integration by parts suitable."
+    },
+    {
+        category:"Integration",
+        question:"What is ∫₀² 2x dx?",
+        options:["2","4","6","8"],
+        answer:1,
+        explanation:"The antiderivative is x². Evaluate 2² − 0² = 4."
+    },
+    {
+        category:"Differential Equations",
+        question:"Which method is used for dy/dx = xy?",
+        options:["Separation of variables","Cross multiplication only","Matrix inversion","Vector product"],
+        answer:0,
+        explanation:"Rearrange as dy/y = x dx, then integrate both sides."
+    }
+],
+
+advanced: [
+    {
+        category:"Integration",
+        question:"What is ∫1/x dx?",
+        options:["ln|x| + C","x² + C","1/x² + C","eˣ + C"],
+        answer:0,
+        explanation:"The special logarithmic integration rule applies to 1/x."
+    },
+    {
+        category:"Differential Equations",
+        question:"What is the integrating factor for dy/dx + 2y = x?",
+        options:["e²ˣ","eˣ","2eˣ","x²"],
+        answer:0,
+        explanation:"IF = e^(∫P dx). Here P = 2, so IF = e^(2x)."
+    },
+    {
+        category:"Differential Equations",
+        question:"The general solution of dy/dx = 3y is:",
+        options:["Ce³ˣ","3x + C","Ceˣ","3y + C"],
+        answer:0,
+        explanation:"Separating and integrating gives ln|y| = 3x + C, hence y = Ce³ˣ."
+    }
+]
+
+};
+
+let currentQuestion = null;
+let questionIndex = 0;
+let score = 0;
+let attempted = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    const level = $("practiceLevel").value;
+    const questions = questionBank[level];
+
+    currentQuestion = questions[questionIndex % questions.length];
+    answered = false;
+
+    $("questionCategory").textContent = currentQuestion.category;
+    $("questionText").textContent = currentQuestion.question;
+    $("practiceFeedback").textContent = "";
+
+    $("answerOptions").innerHTML = "";
+
+    currentQuestion.options.forEach((option,index)=>{
+
+        const button = document.createElement("button");
+        button.className = "answer-option";
+        button.textContent = option;
+
+        button.addEventListener("click",()=>checkAnswer(index,button));
+
+        $("answerOptions").appendChild(button);
+    });
+
+}
+
+function checkAnswer(index,button) {
+
+    if(answered) return;
+
+    answered=true;
+    attempted++;
+
+    const buttons = [...$("answerOptions").children];
+
+    buttons.forEach((btn,i)=>{
+        btn.disabled=true;
+
+        if(i===currentQuestion.answer) btn.classList.add("correct");
+        else if(i===index) btn.classList.add("wrong");
+    });
+
+    if(index===currentQuestion.answer) {
+        score++;
+        $("practiceFeedback").textContent =
+            "✓ Correct! " + currentQuestion.explanation;
+        $("practiceFeedback").style.color = "#21a77b";
+    } else {
+        $("practiceFeedback").textContent =
+            "Not quite. " + currentQuestion.explanation;
+        $("practiceFeedback").style.color = "#df7777";
+    }
+
+    updateScore();
+}
+
+function updateScore() {
+    $("scoreNumber").textContent=score;
+    $("attemptNumber").textContent=`${attempted} questions attempted`;
+    $("scoreProgress").style.width =
+        (attempted ? score/attempted*100 : 0) + "%";
+}
+
+$("nextQuestion").addEventListener("click",()=>{
+    questionIndex++;
+    loadQuestion();
+});
+
+$("practiceLevel").addEventListener("change",()=>{
+    questionIndex=0;
+    loadQuestion();
+});
+
+$("resetScore").addEventListener("click",()=>{
+    score=0;
+    attempted=0;
+    questionIndex=0;
+    updateScore();
+    loadQuestion();
+});
+
+// INITIALISE PAGE
+
+function initialise() {
+    loadQuestion();
+    updateHints();
+
+    requestAnimationFrame(()=>{
+        drawIntegralGraph();
+        drawDEGraph();
+    });
+}
+
+initialise();
+
+window.addEventListener("resize",()=>{
+    drawIntegralGraph();
+    drawDEGraph();
+});
+
+</script>
+
+</body>
+</html>

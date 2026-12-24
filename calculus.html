@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MathX | Calculus Lab</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+    aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="calculus.html" class="active">Calculus</a>
+        <a href="matrices.html">Matrices</a>
+        <a href="vectors.html">Vector Fields</a>
+        <a href="integral-de.html">Integration &amp; DE</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle"
+    aria-label="Toggle light and dark theme">☼</button>
+</header>
+
+<main>
+
+<section class="hero section-container">
+    <div class="hero-content">
+        <span class="section-label">MODULE 01 / ENGINEERING MATHEMATICS</span>
+        <h1>Explore the world of <span class="gradient-text">Calculus.</span></h1>
+        <p class="hero-description">
+            Discover derivatives, partial differentiation, Taylor
+            series and maxima and minima through interactive
+            calculations and visual graphs.
+        </p>
+        <div class="hero-actions">
+            <a href="#calculator" class="button button-primary">Open Calculator</a>
+            <a href="#formulas" class="button button-secondary">Explore Formulas</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="math-orb">
+            <div class="orb-grid"></div>
+            <div class="orb-symbol">∫</div>
+            <div class="orb-subtitle">CALCULUS LAB</div>
+        </div>
+    </div>
+</section>
+
+<section class="section-container" id="formulas">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">REFERENCE LIBRARY</span>
+            <h2>Calculus <span class="gradient-text">Formulas.</span></h2>
+        </div>
+        <p>Explore important formulas from engineering mathematics.</p>
+    </div>
+
+    <div class="panel">
+        <input id="formulaSearch" type="text"
+        placeholder="Search formulas..." oninput="searchFormulas()">
+
+        <div class="formula-tabs">
+            <button class="formula-tab active" onclick="showFormulas('limits',this)">Limits</button>
+            <button class="formula-tab" onclick="showFormulas('diff',this)">Differentiation</button>
+            <button class="formula-tab" onclick="showFormulas('integration',this)">Integration</button>
+            <button class="formula-tab" onclick="showFormulas('partial',this)">Partial Calculus</button>
+            <button class="formula-tab" onclick="showFormulas('series',this)">Series</button>
+            <button class="formula-tab" onclick="showFormulas('extrema',this)">Maxima &amp; Minima</button>
+        </div>
+
+        <div id="formulaContent" class="formula-grid"></div>
+    </div>
+</section>
+
+<section class="section-container">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">LEARN THE CONCEPTS</span>
+            <h2>Understanding <span class="gradient-text">Calculus.</span></h2>
+        </div>
+    </div>
+
+    <div class="module-grid">
+
+        <article class="module-card">
+            <span class="module-icon">lim</span>
+            <h3>Limits</h3>
+            <p>A limit describes the value a function approaches as its input approaches a particular number.</p>
+            <div class="module-tags"><span>Continuity</span><span>Functions</span></div>
+        </article>
+
+        <article class="module-card">
+            <span class="module-icon">dy/dx</span>
+            <h3>Differentiation</h3>
+            <p>Differentiation measures how quickly a function changes and gives the slope of a curve.</p>
+            <div class="module-tags"><span>Derivatives</span><span>Rate of change</span></div>
+        </article>
+
+        <article class="module-card">
+            <span class="module-icon">∫</span>
+            <h3>Integration</h3>
+            <p>Integration finds accumulated quantities, such as the area under a curve.</p>
+            <div class="module-tags"><span>Area</span><span>Integrals</span></div>
+        </article>
+
+        <article class="module-card">
+            <span class="module-icon">∂</span>
+            <h3>Partial Differentiation</h3>
+            <p>It measures the change of a multivariable function with respect to one variable while keeping the others constant.</p>
+            <div class="module-tags"><span>Multivariable</span><span>Derivatives</span></div>
+        </article>
+
+    </div>
+</section>
+
+<section class="section-container" id="calculator">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">INTERACTIVE CALCULATION STUDIO</span>
+            <h2>Engineering Mathematics <span class="gradient-text">Lab.</span></h2>
+        </div>
+        <p>Select a topic, enter your function and explore the solution.</p>
+    </div>
+
+    <div class="lab-layout">
+
+        <aside class="panel">
+            <h3>Choose a topic</h3>
+
+            <div class="topic-list">
+                <button class="topic-button active" onclick="selectTopic('partial',this)">01. Partial Differentiation</button>
+                <button class="topic-button" onclick="selectTopic('total',this)">02. Total Derivative</button>
+                <button class="topic-button" onclick="selectTopic('chain',this)">03. Chain Rule</button>
+                <button class="topic-button" onclick="selectTopic('jacobian',this)">04. Jacobians</button>
+                <button class="topic-button" onclick="selectTopic('taylor',this)">05. Taylor Series</button>
+                <button class="topic-button" onclick="selectTopic('maclaurin',this)">06. Maclaurin Series</button>
+                <button class="topic-button" onclick="selectTopic('extrema',this)">07. Maxima and Minima</button>
+            </div>
+        </aside>
+
+        <div class="panel workspace">
+
+            <span class="section-label">CALCULATION WORKSPACE</span>
+            <h2 id="topicTitle">Partial Differentiation</h2>
+
+            <p id="topicDescription">
+                Enter f(x,y). Find its first and second partial derivatives.
+            </p>
+
+            <div id="inputArea"></div>
+
+            <button class="button button-primary action" onclick="calculate()">Calculate Result</button>
+
+            <div class="result" id="result">
+                Your solution will appear here.
+            </div>
+
+            <h3 class="graph-heading">Function Graph</h3>
+            <p class="graph-description" id="graphDescription">
+                Your function will be displayed as a simple 2D graph.
+            </p>
+
+            <div id="calcGraph"></div>
+
+        </div>
+    </div>
+    <!-- REAL-WORLD APPLICATION: CALCULUS -->
+
+<section class="real-world-section" id="real-world-calculus">
+
+    <div class="application-label">
+        
+    </div>
+
+    <div class="application-content">
+
+        <div class="application-text">
+
+            <span class="application-number"></span>
+
+            <h2>
+                Where Calculus
+                <span>Meets Reality.</span>
+            </h2>
+
+            <h3>Self-Driving Cars</h3>
+
+            <p>
+                Calculus plays an important role in autonomous vehicles.
+                These vehicles continuously analyse their movement
+                using mathematical concepts such as derivatives and
+                integration.
+            </p>
+
+            <p>
+                Derivatives help determine instantaneous speed and
+                acceleration, while integration helps calculate the
+                distance travelled over time.
+            </p>
+
+            <details class="application-details">
+                <summary>Explore the Engineering Connection</summary>
+
+                <div class="application-detail-content">
+                    <strong>How is calculus used?</strong>
+                    <ul>
+                        <li>Calculating instantaneous speed.</li>
+                        <li>Measuring acceleration and deceleration.</li>
+                        <li>Estimating distance travelled.</li>
+                        <li>Analysing changes in vehicle motion.</li>
+                    </ul>
+                </div>
+            </details>
+<img src="calculus-self-driving-cars.png"
+     alt="Self-driving cars"
+     class="reality-image">
+        </div>
+
+        <div class="application-visual">
+            <div class="visual-circle">
+                <span class="visual-symbol">ƒ'(x)</span>
+                <span class="visual-subtitle">RATE OF CHANGE</span>
+                <div class="visual-line"></div>
+                <span class="visual-equation">v = ds/dt</span>
+            </div>
+            <span class="visual-caption">
+                MATHEMATICS BEHIND MOTION
+            </span>
+        </div>
+
+    </div>
+
+    <div class="application-bottom">
+        <span>MATHEMATICS IN MOTION</span>
+        
+    </div>
+
+</section>
+</section>
+
+<section class="section-container">
+    <div class="cta-panel">
+        <span class="section-label">KEEP EXPLORING</span>
+        <h2>Mathematics made <span class="gradient-text">understandable.</span></h2>
+        <p>Experiment with functions, observe graphs and understand mathematical results.</p>
+        <a href="matrices.html" class="button button-primary">Explore Matrix Studio</a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">Math<span>X</span></a>
+    <p>Making mathematics interactive, visual, and intuitive.</p>
+    
+</footer>
+
+<script>
+/* FORMULA LIBRARY */
+
+const formulas = {
+limits: [
+["Basic Limit","lim x→a f(x) = f(a), when f is continuous at a."],
+["Standard Limit","lim x→0 (sin x)/x = 1"],
+["Exponential Limit","lim x→0 (eˣ - 1)/x = 1"],
+["Logarithmic Limit","lim x→0 ln(1+x)/x = 1"],
+["Power Limit","lim x→0 ((1+x)ⁿ - 1)/x = n"]
+],
+
+diff: [
+["Power Rule","d(xⁿ)/dx = nxⁿ⁻¹"],
+["Constant Rule","d(c)/dx = 0"],
+["Sum Rule","d(u+v)/dx = du/dx + dv/dx"],
+["Product Rule","d(uv)/dx = u(dv/dx) + v(du/dx)"],
+["Quotient Rule","d(u/v)/dx = (vdu/dx - udv/dx)/v²"],
+["Chain Rule","dy/dx = (dy/du)(du/dx)"],
+["Sine","d(sin x)/dx = cos x"],
+["Cosine","d(cos x)/dx = -sin x"],
+["Exponential","d(eˣ)/dx = eˣ"],
+["Logarithm","d(ln x)/dx = 1/x"]
+],
+
+integration: [
+["Power Rule","∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ -1"],
+["Constant Rule","∫k dx = kx + C"],
+["Exponential","∫eˣ dx = eˣ + C"],
+["Sine","∫sin x dx = -cos x + C"],
+["Cosine","∫cos x dx = sin x + C"],
+["Reciprocal","∫1/x dx = ln|x| + C"]
+],
+
+partial: [
+["First Partial Derivative","∂f/∂x"],
+["Second Partial Derivative","∂²f/∂x²"],
+["Mixed Partial Derivative","∂²f/∂x∂y"],
+["Total Differential","df = (∂f/∂x)dx + (∂f/∂y)dy"],
+["Euler's Theorem","x(∂f/∂x) + y(∂f/∂y) = nf"]
+],
+
+series: [
+["Taylor Series","f(a+h) = f(a) + hf'(a) + h²f''(a)/2! + ..."],
+["Maclaurin Series","f(x) = f(0) + xf'(0) + x²f''(0)/2! + ..."],
+["eˣ","1 + x + x²/2! + x³/3! + ..."],
+["sin x","x - x³/3! + x⁵/5! - ..."],
+["cos x","1 - x²/2! + x⁴/4! - ..."]
+],
+
+extrema: [
+["Stationary Point","fₓ = 0 and fᵧ = 0"],
+["Hessian Determinant","D = fₓₓfᵧᵧ - (fₓᵧ)²"],
+["Local Minimum","D > 0 and fₓₓ > 0"],
+["Local Maximum","D > 0 and fₓₓ < 0"],
+["Saddle Point","D < 0"]
+]
+};
+
+function showFormulas(category,button) {
+    document.querySelectorAll(".formula-tab").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+
+    document.getElementById("formulaContent").innerHTML =
+    formulas[category].map(item=>`
+        <div class="formula-item">
+            <strong>${item[0]}</strong>
+            <p>${item[1]}</p>
+        </div>
+    `).join("");
+
+    searchFormulas();
+}
+
+function searchFormulas() {
+    const query = document.getElementById("formulaSearch").value.toLowerCase();
+    document.querySelectorAll(".formula-item").forEach(item=>{
+        item.style.display = item.innerText.toLowerCase().includes(query) ? "" : "none";
+    });
+}
+
+showFormulas("limits",document.querySelector(".formula-tab"));
+
+/* TOPIC SETTINGS */
+
+let currentTopic = "partial";
+
+const topicInfo = {
+partial:{title:"Partial Differentiation",description:"Enter f(x,y). Find its first partial derivatives, second derivatives and mixed derivative."},
+total:{title:"Total Derivative",description:"Find the total derivative when x and y depend on t."},
+chain:{title:"Chain Rule",description:"Apply the chain rule to a composite function f(u(x),v(x))."},
+jacobian:{title:"Jacobian",description:"Calculate the Jacobian determinant of u(x,y) and v(x,y)."},
+taylor:{title:"Taylor Series",description:"Find the second-order Taylor polynomial around (a,b)."},
+maclaurin:{title:"Maclaurin Series",description:"Find the second-order Maclaurin polynomial around the origin."},
+extrema:{title:"Maxima and Minima",description:"Find and classify a stationary point using the Hessian."}
+};
+
+function selectTopic(topic,button) {
+    currentTopic=topic;
+    document.querySelectorAll(".topic-button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById("topicTitle").innerText=topicInfo[topic].title;
+    document.getElementById("topicDescription").innerText=topicInfo[topic].description;
+    document.getElementById("result").innerHTML="Your solution will appear here.";
+    renderInputs();
+    clearGraph();
+}
+
+function field(label,id,value) {
+    return `<label for="${id}">${label}</label><input id="${id}" value="${value}" placeholder="Enter ${label}">`;
+}
+
+function renderInputs() {
+    let html="";
+
+    if(currentTopic==="partial") html=field("Function f(x,y)","f","x^2+x*y+y^2");
+
+    if(currentTopic==="total")
+        html=field("Function f(x,y)","f","x^2+y^2")+field("x(t)","xt","t^2")+field("y(t)","yt","2*t");
+
+    if(currentTopic==="chain")
+        html=field("Outer function f(u,v)","outer","u^2+v^2")+field("u(x)","u","x^2")+field("v(x)","v","sin(x)");
+
+    if(currentTopic==="jacobian")
+        html=field("Function u(x,y)","u","x^2+y^2")+field("Function v(x,y)","v","x*y");
+
+    if(currentTopic==="taylor"||currentTopic==="maclaurin") {
+        html=field("Function f(x,y)","f","exp(x+y)");
+        if(currentTopic==="taylor") html+=field("Expansion point a","a","1")+field("Expansion point b","b","1");
+    }
+
+    if(currentTopic==="extrema")
+        html=field("Function f(x,y)","f","x^2+y^2-4*x-6*y")+field("Initial x value","x0","1")+field("Initial y value","y0","1");
+
+    document.getElementById("inputArea").innerHTML=html;
+}
+
+function getValue(id) {
+    const value=document.getElementById(id)?.value;
+    if(!value||!value.trim()) throw new Error("Please enter all required values.");
+    return value.trim();
+}
+
+function derivative(node,variable) { return math.derivative(node,variable); }
+function nice(node) { return node.toString({parenthesis:"auto"}); }
+function parseExpression(expression) { return math.parse(expression); }
+
+function showResult(title,steps) {
+    document.getElementById("result").innerHTML=
+    `<h3>${title}</h3>`+
+    steps.map((step,i)=>`<p><strong>${i+1}.</strong> ${step}</p>`).join("");
+}
+
+function clearGraph() {
+    const graph=document.getElementById("calcGraph");
+    if(graph&&typeof Plotly!=="undefined") {
+        Plotly.purge(graph);
+        graph.innerHTML="";
+    }
+}
+
+function numberAt(node,x,y) {
+    const value=node.evaluate({x,y});
+    if(!Number.isFinite(value)) throw new Error("Function produced an invalid value.");
+    return value;
+}
+
+/* SIMPLE GRAPH */
+
+function plotOneVariable(node,min=-5,max=5,markerX=null,extraNode=null) {
+    const xs=[],ys=[],secondYs=[];
+    for(let x=min;x<=max;x+=0.05) {
+        const v=Number(x.toFixed(3));
+        xs.push(v);
+        try {
+            const result=node.evaluate({x:v});
+            ys.push(Number.isFinite(result)?result:null);
+        } catch {ys.push(null);}
+
+        if(extraNode) {
+            try {
+                const result=extraNode.evaluate({x:v});
+                secondYs.push(Number.isFinite(result)?result:null);
+            } catch {secondYs.push(null);}
+        }
+    }
+
+    const traces=[{
+        x:xs,y:ys,type:"scatter",mode:"lines",name:"Function",
+        line:{color:"#2878d0",width:3}
+    }];
+
+    if(extraNode) traces.push({
+        x:xs,y:secondYs,type:"scatter",mode:"lines",
+        name:"Taylor Approximation",
+        line:{color:"#e69a35",width:3,dash:"dash"}
+    });
+
+    if(markerX!==null) {
+        try {
+            traces.push({
+                x:[markerX],
+                y:[node.evaluate({x:markerX})],
+                type:"scatter",mode:"markers",name:"Expansion Point",
+                marker:{color:"#dc7777",size:10}
+            });
+        } catch {}
+    }
+
+    Plotly.newPlot("calcGraph",traces,{
+        title:"Function Graph",
+        paper_bgcolor:"rgba(0,0,0,0)",
+        plot_bgcolor:"rgba(0,0,0,0)",
+        font:{color:"#52617a"},
+        xaxis:{title:"X axis",gridcolor:"#e5eaf2",zerolinecolor:"#9aa9bb"},
+        yaxis:{title:"Y = f(x)",gridcolor:"#e5eaf2",zerolinecolor:"#9aa9bb"},
+        legend:{orientation:"h"},
+        margin:{t:50,l:60,r:20,b:65},
+        autosize:true
+    },{responsive:true,displaylogo:false});
+
+    document.getElementById("graphDescription").innerText=
+    extraNode
+    ?"Blue: Original function. Orange dashed: Taylor approximation."
+    :"The graph shows how the function changes as x changes.";
+}
+
+function plotSurface(node,marker=null) {
+    const fixedY=marker?marker.y:1;
+    const xs=[],ys=[];
+
+    for(let x=-5;x<=5.001;x+=0.1) {
+        const value=Number(x.toFixed(2));
+        xs.push(value);
+        try {
+            const result=node.evaluate({x:value,y:fixedY});
+            ys.push(Number.isFinite(result)?result:null);
+        } catch {ys.push(null);}
+    }
+
+    const traces=[{
+        x:xs,y:ys,type:"scatter",mode:"lines",name:"Function",
+        line:{color:"#2878d0",width:3}
+    }];
+
+    if(marker) {
+        try {
+            traces.push({
+                x:[marker.x],
+                y:[node.evaluate({x:marker.x,y:marker.y})],
+                type:"scatter",mode:"markers",name:"Stationary Point",
+                marker:{color:"#dc7777",size:11}
+            });
+        } catch {}
+    }
+
+    Plotly.newPlot("calcGraph",traces,{
+        title:"Function Graph",
+        paper_bgcolor:"rgba(0,0,0,0)",
+        plot_bgcolor:"rgba(0,0,0,0)",
+        font:{color:"#52617a"},
+        xaxis:{title:"X axis",range:[-5,5],dtick:1,gridcolor:"#e5eaf2",zerolinecolor:"#9aa9bb"},
+        yaxis:{title:"Function value",gridcolor:"#e5eaf2",zerolinecolor:"#9aa9bb"},
+        legend:{orientation:"h"},
+        margin:{t:50,l:60,r:20,b:65},
+        autosize:true
+    },{responsive:true,displaylogo:false});
+
+    document.getElementById("graphDescription").innerText=
+    "A 2D cross-section of your function with y fixed at "+fixedY+".";
+}
+
+/* STATIONARY POINT */
+
+function newtonStationary(node,startX,startY) {
+    const fx=derivative(node,"x");
+    const fy=derivative(node,"y");
+    const fxx=derivative(fx,"x");
+    const fxy=derivative(fx,"y");
+    const fyy=derivative(fy,"y");
+
+    let x=startX,y=startY;
+
+    for(let i=0;i<50;i++) {
+        const gx=numberAt(fx,x,y);
+        const gy=numberAt(fy,x,y);
+        const A=numberAt(fxx,x,y);
+        const B=numberAt(fxy,x,y);
+        const C=numberAt(fyy,x,y);
+        const D=A*C-B*B;
+
+        if(Math.abs(D)<1e-10) throw new Error("Cannot find a stationary point. Try another starting point.");
+
+        const dx=(C*gx-B*gy)/D;
+        const dy=(A*gy-B*gx)/D;
+
+        x-=dx;
+        y-=dy;
+
+        if(Math.abs(dx)+Math.abs(dy)<1e-8) return {x,y,fxx,fxy,fyy};
+    }
+
+    throw new Error("The numerical method did not converge. Try different initial values.");
+}
+
+/* MAIN CALCULATOR */
+
+function calculate() {
+try {
+    if(currentTopic==="partial") {
+        const f=parseExpression(getValue("f"));
+        const fx=derivative(f,"x"),fy=derivative(f,"y");
+        const fxx=derivative(fx,"x"),fyy=derivative(fy,"y"),fxy=derivative(fx,"y");
+
+        showResult("Partial Differentiation Solution",[
+            "Given function: f(x,y) = "+nice(f),
+            "Differentiate with respect to x, keeping y constant.",
+            "First partial derivative: fx = "+nice(fx),
+            "Differentiate with respect to y, keeping x constant.",
+            "First partial derivative: fy = "+nice(fy),
+            "Second derivative fxx = "+nice(fxx),
+            "Second derivative fyy = "+nice(fyy),
+            "Mixed derivative fxy = "+nice(fxy)
+        ]);
+        plotSurface(f);
+    }
+
+    else if(currentTopic==="total") {
+        const f=parseExpression(getValue("f"));
+        const xt=parseExpression(getValue("xt"));
+        const yt=parseExpression(getValue("yt"));
+        const fx=derivative(f,"x"),fy=derivative(f,"y");
+        const dx=derivative(xt,"t"),dy=derivative(yt,"t");
+
+        const sub=(node)=>node.transform(n=>{
+            if(n.isSymbolNode&&n.name==="x") return xt.clone();
+            if(n.isSymbolNode&&n.name==="y") return yt.clone();
+            return n;
+        });
+
+        const total=math.simplify(`(${nice(sub(fx))})*(${nice(dx)})+(${nice(sub(fy))})*(${nice(dy)})`);
+
+        showResult("Total Derivative Solution",[
+            "Given f(x,y) = "+nice(f),
+            "x(t) = "+nice(xt),
+            "y(t) = "+nice(yt),
+            "fx = "+nice(fx),
+            "fy = "+nice(fy),
+            "dx/dt = "+nice(dx),
+            "dy/dt = "+nice(dy),
+            "Formula: df/dt = fx(dx/dt) + fy(dy/dt).",
+            "Final answer = "+nice(total)
+        ]);
+        plotOneVariable(total);
+    }
+
+    else if(currentTopic==="chain") {
+        const outer=parseExpression(getValue("outer"));
+        const u=parseExpression(getValue("u"));
+        const v=parseExpression(getValue("v"));
+        const fu=derivative(outer,"u"),fv=derivative(outer,"v");
+        const du=derivative(u,"x"),dv=derivative(v,"x");
+
+        const sub=(node)=>node.transform(n=>{
+            if(n.isSymbolNode&&n.name==="u") return u.clone();
+            if(n.isSymbolNode&&n.name==="v") return v.clone();
+            return n;
+        });
+
+        const result=math.simplify(`(${nice(sub(fu))})*(${nice(du)})+(${nice(sub(fv))})*(${nice(dv)})`);
+
+        showResult("Chain Rule Solution",[
+            "Given f(u,v) = "+nice(outer),
+            "u(x) = "+nice(u),
+            "v(x) = "+nice(v),
+            "df/du = "+nice(fu),
+            "df/dv = "+nice(fv),
+            "du/dx = "+nice(du),
+            "dv/dx = "+nice(dv),
+            "Apply the chain rule.",
+            "Final answer = "+nice(result)
+        ]);
+        plotOneVariable(result);
+    }
+
+    else if(currentTopic==="jacobian") {
+        const u=parseExpression(getValue("u"));
+        const v=parseExpression(getValue("v"));
+        const ux=derivative(u,"x"),uy=derivative(u,"y");
+        const vx=derivative(v,"x"),vy=derivative(v,"y");
+        const J=math.simplify(`(${nice(ux)})*(${nice(vy)})-(${nice(uy)})*(${nice(vx)})`);
+
+        showResult("Jacobian Solution",[
+            "Given u = "+nice(u),
+            "Given v = "+nice(v),
+            "du/dx = "+nice(ux),
+            "du/dy = "+nice(uy),
+            "dv/dx = "+nice(vx),
+            "dv/dy = "+nice(vy),
+            "Jacobian = (du/dx)(dv/dy) - (du/dy)(dv/dx).",
+            "Final Jacobian = "+nice(J)
+        ]);
+        plotSurface(u);
+    }
+
+    else if(currentTopic==="taylor"||currentTopic==="maclaurin") {
+        const f=parseExpression(getValue("f"));
+        const a=currentTopic==="taylor"?Number(getValue("a")):0;
+        const b=currentTopic==="taylor"?Number(getValue("b")):0;
+
+        if(!Number.isFinite(a)||!Number.isFinite(b)) throw new Error("Enter valid expansion points.");
+
+        const fx=derivative(f,"x"),fy=derivative(f,"y");
+        const fxx=derivative(fx,"x"),fyy=derivative(fy,"y"),fxy=derivative(fx,"y");
+
+        const p={x:a,y:b};
+        const values=[f.evaluate(p),fx.evaluate(p),fy.evaluate(p),fxx.evaluate(p),fxy.evaluate(p),fyy.evaluate(p)];
+
+        if(!values.every(Number.isFinite)) throw new Error("Function produced an invalid value at the expansion point.");
+
+        const [f0,fx0,fy0,fxx0,fxy0,fyy0]=values;
+        const n=v=>Number(v.toPrecision(12)).toString();
+        const X=`(x-(${n(a)}))`,Y=`(y-(${n(b)}))`;
+
+        const polynomial=`${n(f0)}+(${n(fx0)})*${X}+(${n(fy0)})*${Y}+(${n(fxx0/2)})*${X}^2+(${n(fxy0)})*${X}*${Y}+(${n(fyy0/2)})*${Y}^2`;
+        const approximation=math.parse(polynomial);
+
+        showResult(currentTopic==="taylor"?"Taylor Series Solution":"Maclaurin Series Solution",[
+            "Given function: f(x,y) = "+nice(f),
+            "Expansion point: ("+a+", "+b+")",
+            "f(a,b) = "+n(f0),
+            "fx(a,b) = "+n(fx0),
+            "fy(a,b) = "+n(fy0),
+            "fxx(a,b) = "+n(fxx0),
+            "fxy(a,b) = "+n(fxy0),
+            "fyy(a,b) = "+n(fyy0),
+            "Substitute into the second-order Taylor formula.",
+            "Final polynomial = "+nice(approximation)
+        ]);
+
+        const originalSlice=f.transform(node=>{
+            if(node.isSymbolNode&&node.name==="y") return new math.ConstantNode(b);
+            return node;
+        });
+
+        const approxSlice=approximation.transform(node=>{
+            if(node.isSymbolNode&&node.name==="y") return new math.ConstantNode(b);
+            return node;
+        });
+
+        plotOneVariable(originalSlice,a-4,a+4,a,approxSlice);
+    }
+
+    else if(currentTopic==="extrema") {
+        const f=parseExpression(getValue("f"));
+        const x0=Number(getValue("x0")),y0=Number(getValue("y0"));
+
+        if(!Number.isFinite(x0)||!Number.isFinite(y0)) throw new Error("Enter valid starting values.");
+
+        const s=newtonStationary(f,x0,y0);
+        const {x,y,fxx,fxy,fyy}=s;
+        const A=numberAt(fxx,x,y),B=numberAt(fxy,x,y),C=numberAt(fyy,x,y);
+        const D=A*C-B*B;
+        const fv=numberAt(f,x,y);
+
+        let classification="Inconclusive using the second derivative test.";
+        if(D < -1e-7) classification="Saddle Point";
+        else if(D > 1e-7&&A>0) classification="Local Minimum";
+        else if(D > 1e-7&&A<0) classification="Local Maximum";
+
+        showResult("Maxima and Minima Solution",[
+            "Given function = "+nice(f),
+            "fx = "+nice(derivative(f,"x")),
+            "fy = "+nice(derivative(f,"y")),
+            "Stationary point: x = "+x.toFixed(5)+", y = "+y.toFixed(5),
+            "Function value = "+fv.toFixed(5),
+            "fxx = "+A.toFixed(5),
+            "fxy = "+B.toFixed(5),
+            "fyy = "+C.toFixed(5),
+            "Hessian determinant D = "+D.toFixed(5),
+            "Classification: "+classification
+        ]);
+        plotSurface(f,{x,y});
+    }
+}
+catch(error) {
+    document.getElementById("result").innerHTML=`
+        <h3>Unable to calculate</h3>
+        <p>${error.message}</p>
+        <p>Use * for multiplication, ^ for powers and standard functions such as sin(x), cos(x), exp(x) and log(x).</p>`;
+}
+}
+
+/* INITIALISE */
+
+renderInputs();
+plotSurface(parseExpression("x^2+x*y+y^2"));
+
+</script>
+
+</body>
+</html>
